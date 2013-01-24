@@ -1,5 +1,4 @@
-Representative or template examples of various web_storage_api, from the
-API v1, per https://spideroak.com/apis/partners/web_storage_api .
+Examples of various [https://spideroak.com/apis/partners/web_storage_api web storage api v1] data structures.
 
 
 == Root storage node ==
