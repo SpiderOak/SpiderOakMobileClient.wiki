@@ -16,9 +16,11 @@ Examples of various [https://spideroak.com/apis/partners/web_storage_api web sto
 
 == Directory (Folder) resource ==
 
-  {dirs: [["display name of folder", "subfolder/"]],
-   files:
-    [{"url": "relative url to download file",
+  {dirs: [
+    ["display name of folder", "subfolder/"]
+   ],
+   files:[
+    {"url": "relative url to download file",
       "name": "filename",
       "size": <file size in bytes>,
       "ctime": <unix timestamp creation time>,
