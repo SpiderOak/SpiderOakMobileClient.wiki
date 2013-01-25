@@ -1,6 +1,6 @@
-= Resources and Clues for the Navigating SpiderOak Mobile Client Source Code =
+= SpiderOak Mobile Client Development Orientation =
 
-In the interest of helping others take on development of this application, we'll be including details and pointers that we found useful in our own effort, beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/README.md README.md].  We do assume some acquaintance with the fundamental web elements - HTML5, Javascript, CSS, HTTP, JSON, and so forth.
+In the interest of helping others take on development of this application, we'll be including details and pointers that we found useful in our own effort, beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].  We do assume some acquaintance with the fundamental web elements - HTML5, Javascript, CSS, HTTP, JSON, and so forth.
 
 Early building and debugging instructions assume a Mac development platform.
 
