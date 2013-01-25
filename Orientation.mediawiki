@@ -1,0 +1,56 @@
+= Resources and Clues for the Navigating SpiderOak Mobile Client Source Code =
+
+In the interest of helping others take on development of this application, we'll be including details and pointers that we found useful in our own effort, beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/README.md README.md].  We do assume some acquaintance with the fundamental web elements - HTML5, Javascript, CSS, HTTP, JSON, and so forth.
+
+Early building and debugging instructions assume a Mac development platform.
+
+== Fundamental Infrastructure ==
+
+; The SpiderOak Storage Server API
+: The app is client of the SpiderOak storage servers via the [https://spideroak.com/faq/questions/37/how_do_i_use_the_spideroak_web_api/ SpiderOak web API].
+; Examples of some of the JSON data structures
+: [/SpiderOak/SpiderOakMobileClient/wiki/Web-Storage-API-JSON-Data-Structures Web Storage API JSON Data Structures].
+
+; [http://documentcloud.github.com/backbone/ Backbone.js]
+: An MVC / MVVM framework for javascript applications, we build our architecture around it.
+
+; [http://pivotal.github.com/jasmine/ Jasmine.JS] and [http://sinonjs.org/ Sinon.JS]
+: Jasmine provides a Behavior-driven development (BDD) software test-driven development framework, and Sinon provides a spying, stubbing and mocking library that complements Jasmine for easy construction of tests.  [http://tinnedfruit.com/2011/04/26/testing-backbone-apps-with-jasmine-sinon-3.html Testing Backbone applications with Jasmine and Sinon] provides an excellent introduction.
+
+== Establishing The Development Environment ==
+
+Install the sources by cloning the repository:
+
+   git clone git@github.com:SpiderOak/SpiderOakMobileClient.git
+
+See the distribution's [/SpiderOak/SpiderOakMobileClient/README.md README.md].
+* Install the facilities listed in the "Requirements" section (and follow the links for details about these facilities).
+* Follow the steps in the "Getting started" section to install the internal facilities.
+
+; <code>npm install </code>
+: npm follows the package specifications in <code> package.json </code>.
+
+; <code> bower install </code>
+: Bower obeys the distribution root <code> .bowerc </code> file to install the ingredients specified in the <code> components.json </code> file into the <code> www/components </code> directory.
+
+== Running and Testing the App ==
+
+<code>Grunt</code> is our operations command facility.  <code> grunt.js </code> in the top of the distribution provides the recipes for its tasks. Automation with grunt is also key to our continuous integration setup, at [https://travis-ci.org/SpiderOak/SpiderOakMobileClient Travis CI].
+
+* <code> grunt --help </code> lists the recipe tasks and other options.
+* <code> grunt test </code> run the tests in a headless webkit browser ([http://phantomjs.org/ Phantom JS])
+* <code> grunt debug_ios </code> ''&#91;Mac only''; ''requires recent Xcode&#93;'') run the code in the iOS simulator
+* <code> grunt debug_android </code> like debug_ios, but for android ''&#91;not yet implemented?&#93;''
+** &raquo; [http://moduscreate.com/enable-remote-web-inspector-in-ios-6/ Enable Remote Web Inspector In iOS 6] provides simple instructions for applying your Mac Safari browser's web inspector to the app running in the iOS simulator.
+
+== Development Workflow Model ==
+
+We like the [http://scottchacon.com/2011/08/31/github-flow.html github-flow] development model. Our [https://travis-ci.org/SpiderOak/SpiderOakMobileClient continuous integration facility] will notify us promptly (and irritatingly (-: ) about errors in the master. Our aim is to avoid them, so that anyone can fork the master at any time for a working copy of the app.
+
+Essentially:
+
+* Do all work in a feature branch specifically for that work
+** Frequently push your feature branch to the origin, so nothing is lost if your workstation fails
+** Periodically merge updates to the origin/master to your branch, if your work lasts a while
+* When ready to merge, submit a pull request.  This enables others to review your changes, which is suitable for everything except very small changes.
+* When the changes are well assured, someone resolves the pull request and the feature becomes a part of the master.
