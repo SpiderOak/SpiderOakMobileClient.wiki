@@ -1,15 +1,13 @@
 = SpiderOak Mobile Client Development Orientation =
 
-In the interest of helping others take on development of this application, we'll be including details and pointers that we found useful in our own effort, beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].  We do assume some acquaintance with the fundamental web elements - HTML5, Javascript, CSS, HTTP, JSON, and so forth.
-
-Early building and debugging instructions assume a Mac development platform.
+Here are app development details and pointers useful beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].  We assume acquaintance with the fundamental web technologies - HTML5, Javascript, CSS, HTTP, JSON, and so forth, and currently the building and debugging instructions assume a Mac development platform.
 
 == Fundamental Infrastructure ==
 
 ; The [https://spideroak.com/faq/questions/37/how_do_i_use_the_spideroak_web_api/ SpiderOak Storage Server Web API]
 : The app is client of the SpiderOak storage servers via this API.
 
-; [/SpiderOak/SpiderOakMobileClient/wiki/Web-Storage-API-JSON-Data-Structures Web Storage API JSON Data Structures] structures
+; [/SpiderOak/SpiderOakMobileClient/wiki/Web-Storage-API-JSON-Data-Structures Web Storage API JSON Data Structures]
 : Representative examples of some of the JSON data to expect from the server.
 
 ; [http://documentcloud.github.com/backbone/ Backbone.js]
@@ -24,15 +22,18 @@ Install the sources by cloning the repository:
 
    git clone git@github.com:SpiderOak/SpiderOakMobileClient.git
 
-See the distribution's [/SpiderOak/SpiderOakMobileClient/README.md README.md].
+See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].
 * Install the facilities listed in the "Requirements" section (and follow the links for details about these facilities).
 * Follow the steps in the "Getting started" section to install the internal facilities.
 
-; <code>npm install </code>
+; About <code>npm install </code>
 : npm follows the package specifications in <code> package.json </code>.
 
-; <code> bower install </code>
+; About <code> bower install </code>
 : Bower obeys the distribution root <code> .bowerc </code> file to install the ingredients specified in the <code> components.json </code> file into the <code> www/components </code> directory.
+
+; About <code> cordova platform add ios </code> and <code> cordova platform add android </code>
+: Use <code> .cordova/config.json </code> to specify Cordova (aka PhoneGap) projects for the respective platforms.  The results will be found in the respective  <code> platforms </code> subdirectories.
 
 == Running and Testing the App ==
 
