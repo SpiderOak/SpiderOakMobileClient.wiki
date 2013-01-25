@@ -6,10 +6,11 @@ Early building and debugging instructions assume a Mac development platform.
 
 == Fundamental Infrastructure ==
 
-; The SpiderOak Storage Server API
-: The app is client of the SpiderOak storage servers via the [https://spideroak.com/faq/questions/37/how_do_i_use_the_spideroak_web_api/ SpiderOak web API].
-; Examples of some of the JSON data structures
-: [/SpiderOak/SpiderOakMobileClient/wiki/Web-Storage-API-JSON-Data-Structures Web Storage API JSON Data Structures].
+; The [https://spideroak.com/faq/questions/37/how_do_i_use_the_spideroak_web_api/ SpiderOak Storage Server Web API]
+: The app is client of the SpiderOak storage servers via this API.
+
+; [/SpiderOak/SpiderOakMobileClient/wiki/Web-Storage-API-JSON-Data-Structures Web Storage API JSON Data Structures] structures
+: Representative examples of some of the JSON data to expect from the server.
 
 ; [http://documentcloud.github.com/backbone/ Backbone.js]
 : An MVC / MVVM framework for javascript applications, we build our architecture around it.
