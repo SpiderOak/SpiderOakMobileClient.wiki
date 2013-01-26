@@ -43,7 +43,7 @@ See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md R
 * <code> grunt test </code> run the tests in a headless webkit browser ([http://phantomjs.org/ Phantom JS])
 * <code> grunt debug_ios </code> ''&#91;Mac only''; ''requires recent Xcode&#93;'') run the code in the iOS simulator
 * <code> grunt debug_android </code> like debug_ios, but for android ''&#91;not yet implemented?&#93;''
-** &raquo; [http://moduscreate.com/enable-remote-web-inspector-in-ios-6/ Enable Remote Web Inspector In iOS 6] provides simple instructions for applying your Mac Safari browser's web inspector to the app running in the iOS simulator.
+** &raquo; [http://moduscreate.com/enable-remote-web-inspector-in-ios-6/ Enable Remote Web Inspector In iOS 6] provides simple instructions for applying your Mac Safari browser's web inspector to the app running in the iOS simulator. You can run the full app, under Cordova, using <code> grunt debug_android </code>.  Or, for a much more streamlined approach that if you can operate without Cordova, you can drag and drop the application <code> www/index.html </code> onto the iOS simulator's mobile Safari browser. (In either case, <code> Control-R </code> in the web inspector will reload the app's web code.)
 
 == Development Workflow Model ==
 
