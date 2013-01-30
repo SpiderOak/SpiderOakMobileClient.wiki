@@ -15,6 +15,7 @@ Here are app development details and pointers useful beyond the installation and
 
 ; [http://pivotal.github.com/jasmine/ Jasmine.JS] and [http://sinonjs.org/ Sinon.JS]
 : Jasmine provides a Behavior-driven development (BDD) software test-driven development framework, and Sinon provides a spying, stubbing and mocking library that complements Jasmine for easy construction of tests.  [http://tinnedfruit.com/2011/04/26/testing-backbone-apps-with-jasmine-sinon-3.html Testing Backbone applications with Jasmine and Sinon] provides an excellent introduction.
+;
 
 == Establishing The Development Environment ==
 
@@ -34,6 +35,7 @@ See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md R
 
 ; About <code> cordova platform add ios </code> and <code> cordova platform add android </code>
 : Use <code> .cordova/config.json </code> to specify Cordova (aka PhoneGap) projects for the respective platforms.  The results will be found in the respective  <code> platforms </code> subdirectories.
+;
 
 == Development Workflow Model ==
 
@@ -101,3 +103,4 @@ When running the app on a desktop using a device simulator, you can connect the 
 : Beware that this means substantially reduced browser security!
 : Here are the command options you need to pass to Chrome:
 :* <code>--allow-file-access-from-files --allow-http-access-from-files --disable-web-security --enable-file-cookies</code>
+;
