@@ -35,16 +35,6 @@ See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md R
 ; About <code> cordova platform add ios </code> and <code> cordova platform add android </code>
 : Use <code> .cordova/config.json </code> to specify Cordova (aka PhoneGap) projects for the respective platforms.  The results will be found in the respective  <code> platforms </code> subdirectories.
 
-== Running and Testing the App ==
-
-<code>Grunt</code> is our operations command facility.  <code> grunt.js </code> in the top of the distribution provides the recipes for its tasks. Automation with grunt is also key to our continuous integration setup, at [https://travis-ci.org/SpiderOak/SpiderOakMobileClient Travis CI].
-
-* <code> grunt --help </code> lists the recipe tasks and other options.
-* <code> grunt test </code> run the tests in a headless webkit browser ([http://phantomjs.org/ Phantom JS])
-* <code> grunt debug_ios </code> ''&#91;Mac only''; ''requires recent Xcode&#93;'') run the code in the iOS simulator
-* <code> grunt debug_android </code> like debug_ios, but for android ''&#91;not yet implemented?&#93;''
-** &raquo; [http://moduscreate.com/enable-remote-web-inspector-in-ios-6/ Enable Remote Web Inspector In iOS 6] provides simple instructions for applying your Mac Safari browser's web inspector to the app running in the iOS simulator. You can run the full app, under Cordova, using <code> grunt debug_android </code>.  Or, for a much more streamlined approach that if you can operate without Cordova, you can drag and drop the application <code> www/index.html </code> onto the iOS simulator's mobile Safari browser. (In either case, <code> Control-R </code> in the web inspector will reload the app's web code.)
-
 == Development Workflow Model ==
 
 We like the [http://scottchacon.com/2011/08/31/github-flow.html github-flow] development model. Our [https://travis-ci.org/SpiderOak/SpiderOakMobileClient continuous integration facility] will notify us promptly (and irritatingly (-: ) about errors in the master. Our aim is to avoid them, so that anyone can fork the master at any time for a working copy of the app.
@@ -56,3 +46,58 @@ Essentially:
 ** Periodically merge updates to the origin/master to your branch, if your work lasts a while
 * When ready to merge, submit a pull request.  This enables others to review your changes, which is suitable for everything except very small changes.
 * When the changes are well assured, someone resolves the pull request and the feature becomes a part of the master.
+
+== Running, Testing, and Debugging ==
+
+<code>Grunt</code> is our operations command facility.  The top level file, <code> grunt.js </code>, specifies the grunt task recipes. Grunt automation is also key to our continuous integration setup, at [https://travis-ci.org/SpiderOak/SpiderOakMobileClient Travis CI].
+
+{|
+! Action
+! Requirements
+! Effect
+|-
+| <code> grunt --help </code>
+|
+| List the recipe tasks and other options
+|-
+| <code> grunt test </code>
+|
+| Run the tests in a headless webkit session (using [http://phantomjs.org/ Phantom JS])
+|-
+| <code> grunt </code>
+|
+| Prepare the web code for operation - do what's necessary so the app html, css, and javascript, etc, is properly composed
+|-
+| <code> grunt debug_ios </code>
+| ''Mac only, recent Xcode''
+| Run the app in the iOS simulator. This runs the hybrid app under Cordova.
+|-
+| <code> grunt debug_android </code>
+| ''Android SDK; not yet tested''
+| Run the app in the Android emulator.  This runs the hybrid app under Cordova.
+|-
+| Drop <code> www/index.html </code> in simulator webkit browser.
+| ''Run default composition using <code> grunt </code> sans args''
+| This may become unavailable when all app operation depends on Cordova
+|-
+| Visit <code> www/index.html </code> in a CORS-enabled desktop browser session
+| ''Run default composition using <code> grunt </code> sans args; CORS must be disabled''
+| This may become unavailable when all app operation depends on Cordova. You must use a browser session operating with Cross-Origin Resource Sharing restrictions inhibited.
+|}
+
+=== Debugging Hints ===
+
+When running the app on a desktop using a device simulator, you can connect the webkit inspector to the running app:
+
+; &raquo; iOS remote debugging:
+:[http://moduscreate.com/enable-remote-web-inspector-in-ios-6/ Enable Remote Web Inspector In iOS 6] provides simple instructions for applying your Mac Safari browser's web inspector to the app running in the iOS simulator.
+: You can run the full app, under Cordova, using <code> grunt debug_android </code>.
+: For a more streamlined approach, if the app can operation without Cordova, you can drag and drop the application <code> www/index.html </code> onto the iOS simulator's mobile Safari browser.
+: (In either case, <code> Control-R </code> in the web inspector will reload the app's web code.)
+; &raquo; Android remote debugging
+: See the Google Developer's [https://developers.google.com/chrome-developer-tools/docs/remote-debugging Chrome Developer Tools Remote Debugging page] for instructions to inspect and debug pages being visited by Mobile Chrome on your device using Desktop Chrome on your workstation.
+; &raquo; Running in a desktop browser
+: To run the client from local files you must run your browser with [http://en.wikipedia.org/wiki/Cross-origin_resource_sharing Cross Origin Resource Sharing (CORS)] restrictions and other security restrictions relaxed.
+: Beware that this means substantially reduced browser security!
+: Here are the command options you need to pass to Chrome:
+:* <code>--allow-file-access-from-files --allow-http-access-from-files --disable-web-security --enable-file-cookies</code>
