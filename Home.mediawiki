@@ -94,14 +94,13 @@ When running the app on a desktop using a device simulator, you can connect the 
 ; &raquo; iOS remote debugging:
 :[http://moduscreate.com/enable-remote-web-inspector-in-ios-6/ Enable Remote Web Inspector In iOS 6] provides simple instructions for applying your Mac Safari browser's web inspector to the app running in the iOS simulator.
 : You can run the full app, under Cordova, using <code> grunt debug_android </code>.
-: For a more streamlined approach, if the app can operation without Cordova, you can drag and drop the application <code> www/index.html </code> onto the iOS simulator's mobile Safari browser. ''(Note that the command 'grunt compass:dev' must be run at least once for index.html to be properly prepared for the browser.)''
+: For a more streamlined approach, if the app can operation without Cordova, you can drag and drop the application <code> www/index.html </code> onto the iOS simulator's mobile Safari browser.
 : (In either case, <code> Control-R </code> in the web inspector will reload the app's web code.)
 ; &raquo; Android remote debugging
 : See the Google Developer's [https://developers.google.com/chrome-developer-tools/docs/remote-debugging Chrome Developer Tools Remote Debugging page] for instructions to inspect and debug pages being visited by Mobile Chrome on your device using Desktop Chrome on your workstation.
 ; &raquo; Running in a desktop browser
 : To run the client from local files you must run your browser with [http://en.wikipedia.org/wiki/Cross-origin_resource_sharing Cross Origin Resource Sharing (CORS)] restrictions and other security restrictions relaxed.
 : '''Beware:''' this means substantially reduced browser security!
-: ''(Note that the command 'grunt compass:dev' must be run at least once for index.html to be properly prepared for the browser.)''
 : Here are the command options you need to pass to Chrome:
 :* <code>--allow-file-access-from-files --allow-http-access-from-files --disable-web-security --enable-file-cookies</code>
 ;
