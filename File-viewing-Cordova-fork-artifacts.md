@@ -1,0 +1,1 @@
+Tommy implemented fixes for cordova Filetransfer.download arguments, to enable proper binary file downloads on earlier Android versions (which don't support xhr2). I'm going to attach the artifacts here, for safe keeping and easy access by others, until the Cordova 2.6.0 release, when his developments will be integrated.
