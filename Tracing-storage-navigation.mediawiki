@@ -1,0 +1,9 @@
+== Intro ==
+The [https://github.com/SpiderOak/SpiderOakMobileClient SpiderOak HTML5 mobile client] is implemented using a Model View ViewModel architecture, which helps tame code complexity significantly, but can obscure control flow.  In this document we describe the flow of control in navigating an account's storage content hierarchy, presenting a view into the system's operation, and providing orientation on how it works and how to extend it.
+
+== Background ==
+By using [http://backbonejs.org/ Backbone], [https://github.com/pwalczyszyn/backstack Backstack], and other fairly lightweight [http://en.wikipedia.org/wiki/Model_View_ViewModel Model View ViewModel] facilities, we are able to interconnect model, view, and server synchronization code, etc, without the inherent complexities that comes from tightly coupling functions across separate concerns.
+
+While allowing us to write simpler, more clear functions, that decoupling also presents a challenge to tracing control flow across the program.  In order to get clarify what is going on, particularly for people getting acquainted with Backbone/Backstack (including some of the authors), we offer this examination of user account storage navigation control flow.
+
+== Content ==
