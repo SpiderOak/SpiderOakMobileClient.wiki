@@ -10,31 +10,53 @@ We use the techniques described in the wiki Home page [https://github.com/Spider
 
 (The subject code is under active development at time of writing, so the accuracy of this account is likely to drift. We hope it will remain useful, conveying the principles and techniques for understanding the control flow, even as the specifics change.)
 
-== Tracing Storage Traversal ==
-We will be tracing a single path through the code, focusing on successful actions to traverse downward a few levels into a user's storage content hierarchy.
-
-Some notation hints:
+=== Some documentation formatting details ===
 * a leading '.' dot on function and element names are attributes of the <code> spiderOakApp </code> object
 * leading '&darr;' single down-arrow indicates that the described function directly invokes a subsequently described function
 ** a leading '&dArr;' double down-arrow indicates that the described function indirectly - asynchronously or via an event - triggers another function
 * a leading '&rarr;' single right-arrow indicates that the described function was directly invoked by an above described function. (Possibly but not always the most recent one with a '&darr;' single down-arrow.)
 ** a leading '&rArr;' double right-arrow indicates that the described function was indirectly invoked - asynchronously or by event - by an above described function. (Possibly but not always the most recent one with a '&dArr;' double down-arrow.)
+* All of the views are associated with DOM $el elements, usually in their .initialize() methods, and present their renderings there. (This is regular Backbone stuff, but I skip over most of the initialize actions, so worth mentioning once.)
 
-1. User fills in the login form and hits the <code> Log in </code> button.
-: The system responds with an "Please Wait / Authenticating" busy dialog, and eventually returns with a page entitled "Spider Oak" and the app's slide-right menu button.
-:* Hitting the "Log in" button fires the <code> loginButton_tapHandler </code> event, associated with the button by the spiderOakApp.LoginView.events object (<code> src/views/LoginView.js</code>)
-:* That event triggers the .LoginView.loginButton_tapHandler(event) function:
-:** Prevent the default tap handling
-:** &darr; Invoke this.form_submitHandler(event)
-:* &rarr; .LoginView.form_submitHandler(event):
-:** use .dialogView.showWait(...) (from <code> src/views/DialogView.js</code>) to present a busy dialog
-:** collect the form credentials and data, blur the document activeElement, etc
-:** &dArr; using .AccountModel() (<code> src/models/AccountModel.js </code>), do account.login() with the credentials, plus success and error callbacks from this object.
-:* &rArr; successful account.login() invokes the form_submitHandler() success(apiRoot) function, passed-in by and residing in .LoginView.form_submitHandler():
-:** set some incidental login metadata (rememberme)
-:** &darr; do this.dismiss()
-:*** .LoginView.dismiss(): shuffles some css so the login form is dismissed(?)
-:* &rArr; &dArr; successful .AccountModel.login() fires the <code> loginSuccess </code> event
-:* &rArr; the <code> loginSuccess </code> event triggers .onLoginSuccess (from <code> src/app.js </code>):
-:** 
-2. User hits the 
+== Tracing Storage Traversal ==
+We will be tracing a single path through the code, focusing on successful actions to traverse downward a few levels into a user's storage content hierarchy.
+
+
+=== 1. User fills in the login form and taps the <code> Log in </code> button. ===
+The system responds with an "Please Wait / Authenticating" busy dialog, and eventually returns with a page entitled "Spider Oak" and the app's slide-right menu button.
+
+* Hitting the "Log in" button fires the <code> loginButton_tapHandler </code> event, associated with the button by the spiderOakApp.LoginView.events object (<code> src/views/LoginView.js</code>)
+* That event triggers the .LoginView.loginButton_tapHandler(event) function:
+** Prevent the default tap handling
+** &darr; Invoke this.form_submitHandler(event)
+* &rarr; .LoginView.form_submitHandler(event):
+** use .dialogView.showWait(...) (from <code> src/views/DialogView.js</code>) to present a busy dialog
+** collect the form credentials and data, blur the document activeElement, etc
+** &dArr; using .AccountModel() (<code> src/models/AccountModel.js </code>), do account.login() with the credentials, plus success and error callbacks from this object.
+* &rArr; successful account.login() invokes the form_submitHandler() success(apiRoot) function, passed-in by and residing in .LoginView.form_submitHandler():
+** set some incidental login metadata (rememberme)
+** &darr; do this.dismiss()
+*** &rarr; .LoginView.dismiss(): shuffles some css so the login form is dismissed
+* &rArr; &dArr; successful .AccountModel.login() fires the <code> loginSuccess </code> event
+* &rArr; the <code> loginSuccess </code> event triggers .onLoginSuccess (from <code> src/app.js </code>):
+** hide class="modal" and class="wait-dialog" divs
+** &darr; create the .MenuSheetView() and .MenuSheetView.render() it.
+* &rarr; .MenuSheetView.render() (<code> src/views/MenuSheetView.js </code>):
+** create the .DevicesCollection() (<code> src/collections/DevicesCollection.js </code>)
+** assign the .DevicesCollection.url from accountModel.getStorageURL()
+** &darr; create the devicesListView (<code> src/views/DevicesView.js </code>) with the devices collection
+*** &rarr; .DevicesListView().initialize(), .render() (<code> src/views/DevicesView.js </code>):
+**** fetch the account's devices and render them
+** equip the MenuSheetView with [http://cubiq.org/iscroll-4 iScroll], for scroll features absent outside of Android context.
+
+Notes:
+
+* &raquo; Dismissing the login view (.LoginView.dismiss(), above) reveals the generic (index.html) main page <br/>
+* &raquo; The main page has a menu button by which the user can expose the menu sheet.
+
+=== 2. User taps the menu button, in the upper left-hand corner of the main page. ===
+The system slides the page to the right, revealing the menu sheet.
+
+
+
+=== 3. User taps one of the menu-sheet device entries. ===
