@@ -13,8 +13,15 @@ Here are app development details and pointers useful beyond the installation and
 ; [http://documentcloud.github.com/backbone/ Backbone.js]
 : An MVC / MVVM framework for javascript applications, we build our architecture around it.
 
-; [http://pivotal.github.com/jasmine/ Jasmine.JS] and [http://sinonjs.org/ Sinon.JS]
-: Jasmine provides a Behavior-driven development (BDD) software test-driven development framework, and Sinon provides a spying, stubbing and mocking library that complements Jasmine for easy construction of tests.  [http://tinnedfruit.com/2011/04/26/testing-backbone-apps-with-jasmine-sinon-3.html Testing Backbone applications with Jasmine and Sinon] provides an excellent introduction.
+; [http://jquery.com/ JQuery]
+: Our Javascript DOM-encapsulation library.
+
+; [http://cordova.apache.org/ Apache Cordova] aka [http://phonegap.com/ PhoneGap]
+: Our HTML5/native mobile platform hyridization framework
+
+; [http://visionmedia.github.com/mocha/ mocha], [http://chaijs.com/ chai], [https://github.com/metaskills/mocha-phantomjs Mocha PhantomJS], and [http://sinonjs.org/ Sinon.JS]
+: Test harness facilities providing a versatile Behavior-Driven Development (BDD) software test-driven framework for Backbone-based applications. Sinon provides a complemnting spying, stubbing and mocking library.
+: See [http://tinnedfruit.com/2011/04/26/testing-backbone-apps-with-jasmine-sinon-3.html Testing Backbone applications with Jasmine and Sinon] for an fine introduction to this kind of approach.
 ;
 
 == Establishing The Development Environment ==
@@ -23,15 +30,12 @@ Install the sources by cloning the repository:
 
    git clone git@github.com:SpiderOak/SpiderOakMobileClient.git
 
-See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].
+(See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md] for more installation instructions.)
 * Install the facilities listed in the "Requirements" section (and follow the links for details about these facilities).
 * Follow the steps in the "Getting started" section to install the internal facilities.
 
 ; About <code>npm install </code>
-: npm follows the package specifications in <code> package.json </code>.
-
-; About <code> bower install </code>
-: Bower obeys the distribution root <code> .bowerc </code> file to install the ingredients specified in the <code> components.json </code> file into the <code> www/components </code> directory.
+: npm follows the package specifications in <code> package.json </code>. It also does a <code> bower install </code>, which obeys the distribution root <code> .bowerc </code> file to install the ingredients, specified in the <code> components.json </code> file, into the <code> www/components </code> directory.
 
 ; About <code> cordova platform add ios </code> and <code> cordova platform add android </code>
 : Use <code> .cordova/config.json </code> to specify Cordova (aka PhoneGap) projects for the respective platforms.  The results will be found in the respective  <code> platforms </code> subdirectories.
