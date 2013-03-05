@@ -26,11 +26,10 @@ Here are app development details and pointers useful beyond the installation and
 
 == Establishing The Development Environment ==
 
-Install the sources by cloning the repository:
+See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md] for the installation instructions.  Here are some additional details:
 
-   git clone git@github.com:SpiderOak/SpiderOakMobileClient.git
-
-(See the distribution's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md] for more installation instructions.)
+* Install the sources by cloning the repository:
+*: <strong> <code> git clone git@github.com:SpiderOak/SpiderOakMobileClient.git </code> </strong>
 * Install the facilities listed in the "Requirements" section (and follow the links for details about these facilities).
 * Follow the steps in the "Getting started" section to install the internal facilities.
 
@@ -43,7 +42,7 @@ Install the sources by cloning the repository:
 
 == Development Workflow Model ==
 
-We like the [http://scottchacon.com/2011/08/31/github-flow.html github-flow] development model. Our [https://travis-ci.org/SpiderOak/SpiderOakMobileClient continuous integration facility] will notify us promptly (and irritatingly (-: ) about errors in the master. Our aim is to avoid them, so that anyone can fork the master at any time for a working copy of the app.
+We like the [http://scottchacon.com/2011/08/31/github-flow.html github-flow] development model. Our [https://travis-ci.org/SpiderOak/SpiderOakMobileClient continuous integration facility] will notify  (annoy (-: ) us promptly about errors in the master. Our aim is to avoid them, so that anyone can fork the master at any time for a working copy of the app.
 
 Essentially:
 
