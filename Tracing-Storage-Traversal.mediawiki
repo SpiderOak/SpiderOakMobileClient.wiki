@@ -1,9 +1,14 @@
 == Intro ==
-The [https://github.com/SpiderOak/SpiderOakMobileClient SpiderOak HTML5 mobile client] is implemented using a Model View ViewModel architecture, which helps tame code complexity significantly, but can obscure control flow.  In [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/Tracing-Storage-Traversal this document] we describe the control flow in traversing an account's storage content hierarchy, in order to present a view into the system's operation, and provide orientation useful for understanding how it works and how to extend it.
+The [https://github.com/SpiderOak/SpiderOakMobileClient SpiderOak HTML5 mobile client] is implemented using a [http://en.wikipedia.org/wiki/Model_View_ViewModel Model View ViewModel] architecture, which significantly helps tame code complexity, but can obscure control flow.  In [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/Tracing-Storage-Traversal this document] we describe the control flow in traversing an account's storage content hierarchy, presenting a view into the system's operation, and providing orientation useful for understanding how it works and how to extend it.
 
 == Background ==
-By using [http://backbonejs.org/ Backbone], [https://github.com/pwalczyszyn/backstack Backstack], and other fairly lightweight [http://en.wikipedia.org/wiki/Model_View_ViewModel Model View ViewModel] facilities, we are able to interconnect model, view, and server synchronization code, etc, without the inherent complexities that comes from tightly coupling functions across separate concerns.
+By using [http://backbonejs.org/ Backbone], [https://github.com/pwalczyszyn/backstack Backstack], and other fairly lightweight ''Model View ViewModel'' facilities, we are able to interconnect model, view, server synchronization, and etc. code, without the inherent complexities that comes from tightly coupling functions across separate concerns.
 
-While allowing us to write simpler, more clear functions, that decoupling also presents a challenge to tracing control flow across the program.  In order to get clarify what is going on, particularly for people getting acquainted with Backbone/Backstack (including some of the authors), we offer this examination of user account storage navigation control flow.
+While allowing us to write simpler, less conflated functions, that decoupling also presents a challenge to tracing control flow across the program.  For orientation, particularly for people getting acquainted with Backbone/Backstack (including some of the authors), we offer this examination of user account storage navigation control flow.
+
+We use the techniques described in the wiki Home page [https://github.com/SpiderOak/SpiderOakMobileClient/wiki#wiki-Running_Testing_and_Debugging Running Testing and Debugging section] to do the tracing.
+
+(The subject code is under active development at time of writing, so the accuracy of this account is likely to drift. We hope it will remain useful, conveying the principles and techniques for understanding the control flow, even as the specifics change.)
 
 == Content ==
+1. User fills in the login form and hits the <code> Login </code>
