@@ -1,4 +1,4 @@
-= SpiderOak Mobile Client Development Orientation =
+= Development Tooling and Procedures =
 
 Here are app development details and pointers useful beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].  We assume acquaintance with the fundamental web technologies - HTML5, Javascript, CSS, HTTP, JSON, and so forth, and currently the building and debugging instructions assume a Mac development platform.
 
@@ -105,7 +105,7 @@ When running the app on a desktop using a device simulator, you can connect the 
 :* <code>--allow-file-access-from-files --allow-http-access-from-files --disable-web-security --enable-file-cookies</code>
 ;
 
-== Architectural Documents ==
+= Architectural Documents =
 
 ; [[Web Storage API JSON Data Structures]]
 : Examples of various [https://spideroak.com/apis/partners/web_storage_api web storage api v1] data structures.
