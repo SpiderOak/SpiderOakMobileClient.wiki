@@ -1,16 +1,9 @@
-= Functional Tests =
-
-An attempt to provide guidance to functional testers, without limiting them to our own expectations.
-
-We assume that you have a trial account.  You may need to create special items, like a password-protected share room, in order to test some features.
-
 == Application Entry - Clean Slate ==
 
-"Clean Slate" = no pending "remembered" login.
+"Clean Slate" = no pending "remembered" login.  Note that login screen is only one that lacks bar at top
 
 # brief or no splash screen (SpiderOak emblem)
 # then Login screen
-#: (Note that login screen is only one that lacks bar (menu bar, action bar?) at top)
 
 === Login screen actions ===
 
@@ -34,8 +27,7 @@ We assume that you have a trial account.  You may need to create special items, 
 
 == Application Entry - With remembered login pending ==
 
-Exact same operation as what ensues from the ''Application Entry - Clean
-Slate'' state if you hit the "Log in" button.
+Exact same operation as what ensues from ''Login screen actions'' hitting of the "Log in" button.  The credentials are probably valid, because credentials are only "remembered" if they're valid.
 
 == Features of All screens that have Menu bar ==
 
