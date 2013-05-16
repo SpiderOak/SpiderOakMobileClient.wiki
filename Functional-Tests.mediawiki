@@ -129,3 +129,8 @@ ShareRooms associate with the currently logged-in account.
 Really just a screen with text.
 
 === Account Details screen ===
+
+=== Logout transition ===
+''Some recents and favorites are removed on logout, so info private to authenticated operation is not leaked to unauthenticated operation.  The exact particulars need to be described, and checked.''
+
+''Similar hold for details about what share rooms are conveyed from non-authenticated session into authenticated sessions, and vice versa.''
