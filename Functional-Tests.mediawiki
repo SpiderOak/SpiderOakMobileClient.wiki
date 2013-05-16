@@ -68,12 +68,37 @@ and, finally, in both situations there is
 
 == Content Navigation ==
 
-!!!
+There are several common features of the content list items in sections that present user content: SpiderOak Hive, Devices, ShareRooms, Favorites, and Recents.
+
+The list-item presentation of content items that contain other content items consistes of an icon that indicates the type of container, followed by the name.
+
+The list-item presentation of non-container content items, ie files, includes:
+* on the left hand side: the item-type icon, its name, text indicating the icon type, and a rough statement of the item's data size
+* on the right hand side: a rough indication of the the modification time and then a star, filled in if the item has been selected as a favorite and empty if not.
+
+A plain tap on most items results in opening that item.  (I'll note exceptions by case.)
+
+For most content items that contain other content items - devices, share rooms, and folders - the application effectively "descends" to a view that lists the container's contents.  The action bar "back" button for the resulting view returns to the container from which the descent was made.
+
+Tapping on file-like item's star is a way to toggle whether or not the item is retained as a "favorite".  (Only file-like items can be marked as favorites.  No containers can be.)  Items with Favorite status are listed in the Favorites section, and their content is downloaded so it is available at any time, including when it is offline.  Tapping on the star of an item that is a favorite will clear the downloaded content for the item.
+
+The first time in the use of the app that you select an item as a favorite, you are presented with a dialog explaining that the content will be downloaded, and asking for confirmation.  If you accept, that dialog will not be presented to you again, and the item get favorite status.  If you refuse, then the item will not get favorite status, and you will be presented with the confirmation dialog next time you initiate marking an item as a favorite.
+
+A long tap on many items, specifically special, non-folder containers and files, 
 
 == Sections ==
 === SpiderOak Hive section ===
 === Devices section ===
 === ShareRooms section ===
+
+
+==== My ShareRooms subsection ====
+ShareRooms associate with the currently logged-in account.
+==== Public ShareRooms subsection ====
+
+; Add share room
+: The last setting for the Remember ShareRoom toggle persists, throughout use of the app and across sessions, until changed.
+
 === Favorites section ===
 === Recents section ===
 === Settings section ===
