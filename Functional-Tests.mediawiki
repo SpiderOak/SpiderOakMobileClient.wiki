@@ -57,7 +57,7 @@ The contents of the menu sheet vary depending on whether or not you are logged i
 Conversely, when not logged-in, the menu sheet includes:
 * a Log In item, instead of the Log Out item
 
-In both situations, there is a Sections section with:
+In both situations, there is a Sections part with:
 * ShareRooms
 * Favorites
 * Recents, and
@@ -66,7 +66,11 @@ In both situations, there is a Sections section with:
 and, finally, in both situations there is
 * an About SpiderOak item.
 
-== Content Navigation ==
+== Content ==
+
+The purpose of this application is access to files stored with SpiderOak - both the content of the user's own accounts, and other user's content accessed via ShareRooms.
+
+=== Content Navigation ===
 
 There are several common features of the content list items in sections that present user content: SpiderOak Hive, Devices, ShareRooms, Favorites, and Recents.
 
@@ -90,6 +94,32 @@ Other actions, specific to particular contexts, will be described in those conte
 
 The pop-up action menu can be dismissed without selecting an item by hitting the device (''not'' the one on the app's action bar) Back button.
 
+=== Content Handling ===
+
+File items have several actions associated with them which provide access to their content, or provide the means to share the content with others.
+
+Invoking any content-handling action on a file registers that file in the Recents section.  See the Recents section description for more details.
+
+There are many kinds of files that have their own, special-purpose handlers.
+
+; Open/View
+: A quick tap on file entries, or the Open action in the long tap menu, activates either an internal or a intent-based viewing of the file contents.  Many common file types, like documents, audio, pictures, and video, are handled common Android facilities, the browser widget in which the application runs, or custom applications installed on the particular mobile device.
+
+; Details
+: The long tap menu Details action navigates to a screen that presents the file's metadata details, including things like type, size, owner, and so on.
+
+; Send link
+: Enable a user to convey a web link to the content to others, using any of the facilities installed on the device that are registered for sending links.
+
+; Save file
+: Save a copy of the file in the /Downloads file on the devices external media.
+
+; Share file
+: Like Send link, but convey the contents of the file, rather than a link to the contents.  Different facilities may be registered for this action than for Send link.
+
+; Add to or Remove from Favorites
+: Selecting this action, or tapping on an empty star on the right side of of a file entry, register that file as a favorite.  See the ''Favorites section'' for details about Favorites.
+
 == Sections ==
 === SpiderOak Hive section ===
 
@@ -105,7 +135,17 @@ ShareRooms associate with the currently logged-in account.
 : The last setting for the Remember ShareRoom toggle persists, throughout use of the app and across sessions, until changed.
 
 === Favorites section ===
+
+The Favorites section contains a list of files that have been registered for it using the Add to Favorites action, or by tapping on the dimmed star on the right side of all file item entries.
+
+The stars of files that have been registered as favorites are bright yellow.  Tapping on the star of registered favorites, or selecting the Remove from Favorites action, deregisters them.
+
+Unlike recents, Favorite status lasts across sessions, until the user deliberately deregisters them.  However, favorites are associated with the current account, and the list is cleared when the user logs out.
+
 === Recents section ===
+
+Invoking any content-handling action on a file registers that file in the Recents section.  The accumulated recents list is maintained only until the end of the session or until the current account is logged out.
+
 === Settings section ===
 * Send feedback
 *: Send Feedback item
