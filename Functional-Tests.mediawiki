@@ -7,29 +7,29 @@
 
 === Login screen actions ===
 
-; Use "Log in" button:
+; Use <code>Log in</code> button:
 * Fill in username and password (password characters are hidden)
 * Elect whether or not to set remember button
 * Hit Log in button
-** If "Remember me" is checked *and* it's the first time you are using it with the selected account, you're conveyed to a "Please note" caution screen.
+** If <code>Remember me</code> is checked *and* it's the first time you are using it with the selected account, you're conveyed to a "Please note" caution screen.
 *** Either choice you make on this screen will continue the login. The choice effects the conduct of the application next time it is started.
-*** The effect of hitting "Ok, I understand" is that you will automatically be logged into this account next time in subsequent times that the app is restarted, until you explicitly log out (or unless you alter the "remember me" status using the settings section).
-*** If you select "Forget it, Forget me", then quitting the app (without logging out from this login) and restarting it will place you in the login screen.
-*** Regardless, subsequent attempts to log in ''to this account'' with "Remember me" active will ''not' present this caution screen.
+*** The effect of hitting <code>Ok, I understand</code> is that you will automatically be logged into this account next time in subsequent times that the app is restarted, until you explicitly log out (or unless you alter the "remember me" status using the settings section).
+*** If you select <code>Forget it, Forget me</code>, then quitting the app (without logging out from this login) and restarting it will place you in the login screen.
+*** Regardless, subsequent attempts to log in ''to this account'' with "Remember me" active will ''not'' present this caution screen.
 *** ''(I wonder how testing of these behaviors will be included in a formal testing agenda?)''
-** On continuing a login past those preliminaries, or  a transient "Please wait" // "Authenticating" // scrolling dots animation black "toast" box
+** On continuing a login past those preliminaries, or  a transient <code>Please wait // Authenticating</code> // scrolling dots animation black "toast" box
 ** and then either the Hive view, if the account has SpiderOak hive, or the account's Devices view
 * Login success:
 ** Proceeds to either the Hive top-level screen, if account has Hive,
 ** else account's Storage/Devices top-level screen
 * Login fails:
-** Presented with persistent dialog: "Authentication error" // "Authentication failed - incorrect username or password", plus "Ok" button to dismiss
+** Presented with persistent dialog: <code>Authentication error // Authentication failed - incorrect username or password</code>, plus <code>Ok</code> button to dismiss
 ** Returned to Login screen with credentials left as they were
-; Use "Go to ShareRooms" button
+; Use <code>Go to ShareRooms</code> button
 * It has no values to fill in
 * Proceeds to ShareRooms top-level screen
-* ''Note' that this is the way, without logging in, to get to a page with the action bar, by which you can get to the menu sheet.
-; Hit "Learn more about SpiderOak &raquo;" link
+* ''Note'' that this is the way, without logging in, to get to a page with the action bar, by which you can get to the menu sheet.
+; Hit <code>Learn more about SpiderOak &raquo;</code> link
 * Proceeds to "About SpiderOak" screen
 
 == Application Entry - With remembered login pending ==
@@ -82,11 +82,11 @@ The list-item presentation of non-container content items, ie files, includes:
 
 A plain tap on most items results in opening that item.  (I'll note exceptions by case.)
 
-For most containers - content items that contain other content items, including devices, share rooms, and folders - the application effectively "descends" to a view that lists the container's contents.  The action bar "back" button in the resulting view returns to the container from which the descent was made.
+For most containers - content items that exist as holders of other content items: Devices, ShareRooms, and folders - the application effectively "descends" to a view that lists the container's contents.  The action bar "back" button in the resulting view returns to the container from which the descent was made.
 
 Tapping on file-like item's star is a way to toggle whether or not the item is retained as a "favorite".  (Only file-like items can be marked as favorites.  No containers can be.)  Items with Favorite status are listed in the Favorites section, and their content is downloaded so it is available at any time, including when it is offline.  Tapping on the star of an item that is a favorite will clear the downloaded content for the item.
 
-The first time in the use of the app that you select an item as a favorite, you are presented with a dialog explaining that the content will be downloaded, and asked for confirmation.  If you accept, that dialog will not be presented to you again, and the item gets favorite status.  If you refuse, then the item will not get favorite status, and you will be presented with the confirmation dialog next time you initiate marking an item as a favorite.
+See the description of the Favorites section for more details about them, including the actions of registering and unregistering them.
 
 A long tap on many items, particularly some special containers and all files, pops up a menu that offers actions on the long-pressed item.  It's a modal menu, meaning things outside of the menu are dimmed and not accessible.  There are some actions common to most or all items with action menus, including Open and Details.  All files also include Send link, Save file, Share file, and either Remove from favorites or Add to favorites, depending on whether or not the item is already a favorite.
 
@@ -109,38 +109,62 @@ There are many kinds of files that have their own, special-purpose handlers.
 : The long tap menu Details action navigates to a screen that presents the file's metadata details, including things like type, size, owner, and so on.
 
 ; Send link
-: Enable a user to convey a web link to the content to others, using any of the facilities installed on the device that are registered for sending links.
+: Offer a choice of applications by which to send a web link to the SpiderOak-stored file.
 
 ; Save file
 : Save a copy of the file in the /Downloads file on the devices external media.
 
 ; Share file
-: Like Send link, but convey the contents of the file, rather than a link to the contents.  Different facilities may be registered for this action than for Send link.
+: Like Send link, but convey the contents of the file, rather than a link to the contents.  Different facilities may be available for this action than are available for Send link.
 
 ; Add to or Remove from Favorites
 : Selecting this action, or tapping on an empty star on the right side of of a file entry, register that file as a favorite.  See the ''Favorites section'' for details about Favorites.
 
+==== Where Downloaded Stuff is Placed ====
+
+When just navigating the content collections, only the details characterizing the objects - the metadata - is retrieved from the server. It is in invoking the Content Handling actions - all of them except the Details action - that actual item contents is downloaded to the device.
+
+; Viewed and Shared files
+: Intermediate copies of a file's content is stored in the application's internal cache, for conveying to the designated viewing or sharing handler.  Different Android implementations maintain varying clean-up regimes for such cached data.  Users can deliberately free up such occupied space by using the Android system settings <code>Manage Applications</code> / <code>SpiderOak</code> / <code>Clear Cache</code> action.
+
+; Saved files
+: The file contents are situated in <code>/sdcard/Download</code>, under the name of the original file (possibly appended with a number, in order to distinguish from already existing copies).
+
+; Favorites
+: The content of files registered as favorites is stored within <code>/sdcard/Download/SpiderOak/</code>, appending the file's original path and name for the location of the content.
+
 == Sections ==
+
 === SpiderOak Hive section ===
 
-=== Devices section ===
+=== Device section ===
+
+Below the SpiderOak Hive entry in the the Menu Sheet is a list items, each representing one of the devices registered for the currently authenticated account.
+
 === ShareRooms section ===
 
 
 ==== My ShareRooms subsection ====
-ShareRooms associate with the currently logged-in account.
+My ShareRooms is a navigable list of SpiderOak ShareRooms belonging to the currently logged-in account.  (While the individual ShareRooms are each accessible to those knowing their respective Share ID and Room keys, the navigable listing is accessible only to the authenticated owner of the list.)
+
 ==== Public ShareRooms subsection ====
 
-; Add share room
+; Add ShareRoom
 : The last setting for the Remember ShareRoom toggle persists, throughout use of the app and across sessions, until changed.
 
 === Favorites section ===
 
-The Favorites section contains a list of files that have been registered for it using the Add to Favorites action, or by tapping on the dimmed star on the right side of all file item entries.
+The Favorites section contains a list of files that have been registered for it using the Add to Favorites action, or by tapping on an empty star on the right side of all file item entries.
 
-The stars of files that have been registered as favorites are bright yellow.  Tapping on the star of registered favorites, or selecting the Remove from Favorites action, deregisters them.
+Stars of files that are currently registered as favorites are filled with orange.  Tapping on the star of registered favorites, or selecting the Remove from Favorites action, deregisters them, removing the stars orange coloring.
+
+While files are registered as favorites, an copy of their entry is included in the Favorites section, and their content is stored locally on the mobile device, so it is immediately accessible when the file is viewed or shared.  Because the content is locally stored, favorite file's content is also accessible when the device is offline.
 
 Unlike recents, Favorite status lasts across sessions, until the user deliberately deregisters them.  However, favorites are associated with the current account, and the list is cleared when the user logs out.
+
+(The first time in the use of the app that you select an item as a favorite, you are presented with a dialog explaining that the content will be downloaded, and asked for confirmation.  If you accept, that dialog will not be presented to you again, and the item gets favorite status.  If you refuse, then the item will not get favorite status, and you will be presented with the confirmation dialog next time you initiate marking an item as a favorite.
+
+Any time that you tap the star of a file already registered as a favorite, you will be prompted to confirm that you want to unregister the favorite status.)
 
 === Recents section ===
 
@@ -154,7 +178,7 @@ Invoking any content-handling action on a file registers that file in the Recent
 *; Account - reveals 
 *: Tapping on it goes to Account Details screen
 *; Remember me
-*: Tapping on "No | Yes" button toggles 
+*: Tapping on <code>No | Yes</code> button toggles 
 * Primary Server section
 *: ...
 * Version
@@ -173,4 +197,4 @@ Really just a screen with text.
 === Logout transition ===
 ''Some recents and favorites are removed on logout, so info private to authenticated operation is not leaked to unauthenticated operation.  The exact particulars need to be described, and checked.''
 
-''Similar hold for details about what share rooms are conveyed from non-authenticated session into authenticated sessions, and vice versa.''
+''Similar holds for details about what share rooms are conveyed from non-authenticated session into authenticated sessions, and vice versa.''
