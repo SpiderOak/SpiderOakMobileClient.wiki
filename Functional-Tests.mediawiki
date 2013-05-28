@@ -32,6 +32,8 @@
 ; Hit <code>Learn more about SpiderOak &raquo;</code> link
 * Proceeds to "About SpiderOak" screen
 
+; Note that the [https://spideroak.com/business/ enterprise (blue)] login process is slightly different, internally, than that of Orange, so at least successful login should probably be tested, distinctly, on each.
+
 == Application Entry - With remembered login pending ==
 
 The login conduct for the pending account ensues.
