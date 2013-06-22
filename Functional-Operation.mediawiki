@@ -5,6 +5,8 @@
 # brief or no splash screen (SpiderOak emblem)
 # then Login screen
 
+See, conversely, the <a href="#wiki-Application_Entry__With_remembered_login_pending">Application Entry - With remembered login pending</a>
+
 === Login screen actions ===
 
 ; Use <code>Log in</code> button:
@@ -38,6 +40,8 @@
 
 The login conduct for the pending account ensues.
 
+See, conversely, the <a href="#wiki-Application_Entry__Clean_Slate">Application Entry - Clean Slate</a>
+
 == Features of All screens that have Action bar ==
 
 Every screen except the Login screen has an action bar - a black bar on the top of the screen with a "Back" button on the upper left corner.  Some screens have context-specific action buttons on the right hand side of their action bar, which I'll describe when present.
@@ -56,21 +60,21 @@ The contents of the menu sheet vary depending on whether or not you are logged i
 * a Devices section, and
 * a Log Out item
 
-Conversely, when not logged-in, the menu sheet includes:
+Conversely, when not logged-in, the menu sheet includes the above, but:
 * a Log In item, instead of the Log Out item
 
-In both situations, there is a Sections part with:
+In both situations, there is a Sections part with these items:
 * ShareRooms
 * Favorites
-* Recents, and
-* Settings items
+* Recents
+* Settings
 
 and, finally, in both situations there is
 * an About SpiderOak item.
 
 == Content ==
 
-The purpose of this application is access to files stored with SpiderOak - both the content of the user's own accounts, and other user's content accessed via ShareRooms.
+This application's purpose is access to files stored with SpiderOak - both the content of the user's own accounts, and other user's content accessed via ShareRooms.
 
 === Content Navigation ===
 
@@ -138,21 +142,57 @@ When just navigating the content collections, only the details characterizing th
 == Sections ==
 
 === SpiderOak Hive section ===
+Tapping on <a href="#wiki-The_Menu_Sheet">the menu sheet</a> SpiderOak Hive entry closes the menu sheet, leaving you at the top of the SpiderOak Hive Folder.  The Hive folder is created by the desktop application an each desktop device that is registered for the account's SpiderOak backups. Files and folders placed in the Hive folder are synced between the Hive folders across the account's registered devices.
+
+The app's SpiderOak Hive section provides read-only access to the items in the common Hive folder.  Like any folder, it can contain files and other folders.  You can perform all the <a href="#wiki-Content_Navigation">Content Navigation</a> and <a href="#wiki-Content_Handling">Content Handling</a> on the contents.
 
 === Device section ===
 
-Below the SpiderOak Hive entry in the the Menu Sheet is a list items, each representing one of the devices registered for the currently authenticated account.
+Below the SpiderOak Hive entry in the the Menu Sheet is a list of items, each representing one of the devices registered for the currently authenticated account.  The devices include icons indicating the logo of the operating system of the device's host computer.  (Don't be diverted by the Linux mascot penguin, Tux's, similarity to a friendly Darth Vader.  "Darth Tux.")
+
+Tapping then entry for a device closes the menu sheet and places you in a view of the files and folders at the device's top level.  You can perform all the <a href="#wiki-Content_Navigation">Content Navigation</a> and <a href="#wiki-Content_Handling">Content Handling</a> on the contents.
 
 === ShareRooms section ===
+SpiderOak users can select folders, from among those included in their device backups, for access by other users.  Collections of selected folders are made available as ShareRooms.
 
+Each SpiderOak account has a selected Share ID, which is associated with every ShareRoom created in the account. Each ShareRoom has a distinct Room Key.  People obtain access to each Share Room using its unique Share ID and Room Key.
+
+ShareRooms can optionally have an additional password, required for access to the contents of the ShareRoom.
+
+The comprehensive list of ShareRooms associated with a SpiderOak account is available only to users logged in to the account.  That way they can choose to whom they reveal the the details - Share ID and unique Room Key, as well as optional password - of the individual ShareRooms.
+
+When logged in to an account, the application's ShareRooms section is divided into two subsections:
+* "My ShareRooms", with the list of ShareRooms associated with the account
+* "Public ShareRooms", with the list of any ShareRooms that the user has explicitly elected to visit with the app.
+
+When not logged in, the ShareRooms section only shows the "Public ShareRooms" subsection.
 
 ==== My ShareRooms subsection ====
 My ShareRooms is a navigable list of SpiderOak ShareRooms belonging to the currently logged-in account.  (While the individual ShareRooms are each accessible to those knowing their respective Share ID and Room keys, the navigable listing is accessible only to the authenticated owner of the list.)
 
 ==== Public ShareRooms subsection ====
 
-; Add ShareRoom
-: The last setting for the Remember ShareRoom toggle persists, throughout use of the app and across sessions, until changed.
+; To add a Public ShareRoom to the roster:
+: Use the "+" button in the upper-right of the screen.
+: You will be brought to a screen with fields for the desired ShareRoom's Share ID and Room Key.
+:* If the "Remember" switch is active when you add the ShareRoom, the entry will be retained across application sessions.  See <a href="#Remembering">Remembering</a>, below, for more details.
+: Entering the the correct values will add an item for the ShareRoom. That item will either show the description of the ShareRoom, if it's not password protected, or else the a lock icon followed by the Share ID and Room Key, italicized, if it is.  See <a href="#Password-Protected-ShareRooms">Password Protected ShareRooms</a>, below, for more details.
+
+; To remove a ShareRoom from the list:
+: You can use the "X" button on the right hand side of a Public ShareRoom's entry to dismiss the Public ShareRoom.
+: You can also use the item's long-press menu "Forget" to dismiss the entry.
+
+<a name="Remembering"></a>
+;Remembering:
+:* You can toggle whether or not a Public ShareRoom is remembered across sessions using the long-press menu.
+:* Public ShareRooms that are remembered while no logged in to any account are included when subsequently logged in to various accounts, and retained when logged out (until the user elects to forgot them).
+:* Public ShareRooms that are remembered while logged into an account, but not already remembered while not logged in, are not retained while the account is logged out, but are returned when the account is next logged in.
+
+<a name="Password-Protected-ShareRooms"></a>
+;Password Protected ShareRooms
+:* Indicated by a lock icon in front of the ShareRoom description, in the locked position when the correct password is not provided, and in the unlocked position while the password is provided.
+:* The brief description of a password protected ShareRoom is not available while unlocked, so the ShareRoom is described by the Share ID and Room Key in that situation.  They are in italic font, to further distinguish the locked state.
+:* Tapping a locked ShareRoom, or selecting the long-press "Open" item, brings you to a screen for obtaining the password.  When the correct password is provided, then the app embarks into the ShareRoom's contents. If the correct password is not provided, you are returned to the main ShareRooms section, with a brief message indicating the problem.
 
 === Favorites section ===
 
@@ -169,6 +209,8 @@ Unlike recents, Favorite status lasts across sessions, until the user deliberate
 Any time that you tap the star of a file already registered as a favorite, you will be prompted to confirm that you want to unregister the favorite status.)
 
 === Recents section ===
+
+You can use the recent entries to return to files that you have taken actions on during the current app session.
 
 Invoking any content-handling action on a file registers that file in the Recents section.  The accumulated recents list is maintained only until the end of the session or until the current account is logged out.
 
