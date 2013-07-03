@@ -42,11 +42,11 @@ The login conduct for the pending account ensues.
 
 See, conversely, the <a href="#wiki-Application_Entry__Clean_Slate">Application Entry - Clean Slate</a>
 
-== Features of All screens that have Action bar ==
+== The Action Bar ==
 
-Every screen except the Login screen has an action bar - a black bar on the top of the screen with a "Back" button on the upper left corner.  Some screens have context-specific action buttons on the right hand side of their action bar, which I'll describe when present.
+The Action Bar is a black bar on the top of every screen except <a href="#wiki-Application_Entry__Clean_Slate>the Login screen</a> and (mostly) <a href="#wiki-The_Menu_Sheet>the Menu Sheet</a>. It has a "Back" button in the upper left corner, and on some screens it includes context-specific action buttons on the right hand side.  I'll detail them when present.
 
-The back button returns to the screen from which most traversal, ''besides'' either login or traversal caused by the back button, was incurred.  The "top", or starting point of back traveral, reveals a menu pane - see next.
+The back button returns to the screen from which most traversal, ''besides'' either login or traversal caused by the back button, was incurred.  The "top", or starting point of back traveral, reveals the Menu Sheet - see next.
 
 == The Menu Sheet ==
 
@@ -128,16 +128,16 @@ There are many kinds of files that have their own, special-purpose handlers.
 
 ==== Where Downloaded Stuff is Placed ====
 
-When just navigating the content collections, only the details characterizing the objects - the metadata - is retrieved from the server. It is in invoking the Content Handling actions - all of them except the Details action - that actual item contents is downloaded to the device.
-
-; Viewed and Shared files
-: Intermediate copies of a file's content is stored in the application's internal cache, for conveying to the designated viewing or sharing handler.  Different Android implementations maintain varying clean-up regimes for such cached data.  Users can deliberately free up such occupied space by using the Android system settings <code>Manage Applications</code> / <code>SpiderOak</code> / <code>Clear Cache</code> action.
+When just navigating the content collections, only the details characterizing the objects - the metadata - are retrieved from the server. It is in invoking the Content Handling actions - all of them except the Details action - that actual item contents is downloaded to the device.
 
 ; Saved files
-: The file contents are situated in <code>/sdcard/Download</code>, under the name of the original file (possibly appended with a number, in order to distinguish from already existing copies).
+: When you save a file using the long-press menu Save, the file contents are situated in <code>/sdcard/Download</code>, under the name of the original file, possibly appended with a number, in order to distinguish from already existing copies.
 
 ; Favorites
-: The content of files registered as favorites is stored within <code>/sdcard/Download/SpiderOak/</code>, appending the file's original path and name for the location of the content.
+: When you mark a file as a favorite, by pressing the file item's star or using the long-press menu <code> Add to favorites </code> option, the file's contents are downloaded to the device, but they are situated to be found easily by the application, not by the user.  (The Save option should be used, instead, for easy retrieval of the contents from the devices file system.) When you register a file as a favorite, the contents are stored within <code>/sdcard/Download/SpiderOak/</code>, appending the file's original path and name for the location of the content.
+
+; Viewed and Shared files
+: An intermediate copy of a viewed or shared file's content is retrieved for internal use by the application, in the application's internal cache, for conveying to the designated viewing or sharing handler.  Different Android implementations maintain varying clean-up regimes for such cached data. Users can deliberately free up such occupied space by using the Android system settings <code>Manage Applications</code> / <code>SpiderOak</code> / <code>Clear Cache</code> action.
 
 == Sections ==
 
