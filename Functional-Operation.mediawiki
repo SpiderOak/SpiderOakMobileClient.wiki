@@ -131,7 +131,7 @@ There are many kinds of files that have their own, special-purpose handlers.
 When just navigating the content collections, only the details characterizing the objects - the metadata - are retrieved from the server. It is in invoking the Content Handling actions - all of them except the Details action - that actual item contents is downloaded to the device.
 
 ; Saved files
-: When you save a file using the long-press menu Save, the file contents are situated in <code>/sdcard/Download</code>, under the name of the original file, possibly appended with a number, in order to distinguish from already existing copies.
+: When you save a file using the long-press menu <code> Save </code> option, the file contents are situated in <code>/sdcard/Download</code>, under the name of the original file. (The name may be appended with a number, in order to distinguish from already existing copies.)
 
 ; Favorites
 : When you mark a file as a favorite, by pressing the file item's star or using the long-press menu <code> Add to favorites </code> option, the file's contents are downloaded to the device, but they are situated to be found easily by the application, not by the user.  (The Save option should be used, instead, for easy retrieval of the contents from the devices file system.) When you register a file as a favorite, the contents are stored within <code>/sdcard/Download/SpiderOak/</code>, appending the file's original path and name for the location of the content.
