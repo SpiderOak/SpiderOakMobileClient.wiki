@@ -54,7 +54,7 @@ Essentially:
 
 == Running, Testing, and Debugging ==
 
-<code>Grunt</code> is our operations command facility.  The top level file, <code> grunt.js </code>, specifies the grunt task recipes. Grunt automation is also key to our continuous integration setup, at [https://travis-ci.org/SpiderOak/SpiderOakMobileClient Travis CI].
+<code>Grunt</code> is our operations command facility.  The top level file, <code> Gruntfile.js </code>, specifies the grunt task recipes. Grunt automation is also key to our continuous integration setup, at [https://travis-ci.org/SpiderOak/SpiderOakMobileClient Travis CI].
 
 {|
 ! Action
