@@ -8,12 +8,12 @@ The customization repertoire is extended by adding new item entries.
 
 The facility is used by including items with file names (and content) matching one of the entries, in the folder specified by the ``GetCustomElementsFrom`` field, and doing a build.
 
-Here's the format of the ``customize.js`` configuration file:
+Here's the format of the ``custom/elements.json`` configuration file:
 
 * ``Purpose``: describe the file
 * ``GetCustomElementsFrom``: designate the directory for the custom versions
 * ``Items``: an array of the customization candidate elements. Each element consiste of:
-  * ``FileName``, or ``SourceFileName`` and ``TargetFileName``: the name of the file as it exists in the ``GetCustomElementsFrom`` folder and the target folder. If it should have the same name in both places, use ``FileName``. If it needs to have different names, use ``SourceFileName`` and ``TargetFileName``.
+  * Either ``FileName`` or the combination of ``SourceFileName`` and ``TargetFileName``: the name of the file as it exists in the ``GetCustomElementsFrom`` folder and the target folder. ``FileName`` is used when the name is the same in both places. If it needs to have different names, use ``SourceFileName`` and ``TargetFileName``, respectively.
   * ``TargetFolder``: where in the build tree, relative to the respective platform roots, the target file belongs.
   * ``Format``: Description of the file content medium, for the integrator (the facility doesn't check)
   * ``Purpose``: More info for the integrator
