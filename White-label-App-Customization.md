@@ -1,10 +1,36 @@
-The application includes a build-time customization facility by which selected media and configuration elements can be substituted for the standard ones. The eligible substitutions are described by a configuration file, such that any files in a particular directory with names matching one of the entries will be copied to platform build locations, as designated in the configuration entry, at the end of the build preparations phase.
+The application includes (mostly) build-time customization facilities, by which selected text, media, and configuration elements can be substituted for the standard ones. With a few exceptions, the substitutions are done at build-time, and organized so that it is simple to add the custom elements, collectively, to the build, in order to make it easy to maintain the custom elements separately from the application.
+
+## Application Text Substitutions
+
+``src/helpers/customStrings.js`` implements a facility for substituting custom strings for standard ones. It provides a function, abbreviated as window.s(), by which the strings to be replaced are expressed in code and templates.  The subject strings are compared against the collections dictated by some json configuration files, in decreasing order of precedence:
+
+* ``www/customAppStrings.json``
+* ``www/appStrings.json``
+
+Subject strings not found in either file are returned as is.
+
+NOTE WELL that the intended means for customizing strings is not to make changes to www/customAppStrings.json, but instead make changes to a copy that you put in ``custom/brand/customAppStrings.json``.  Then the content-file substitutions facility, described [below](#application-content-file-substitutions), will substitute the custom copy for the default ``www/customAppStrings.json`` on in the build, at build time.
+
+The ``www/appStrings.json`` file serves as a reference for the repertoire of available, customizable strings.
+
+## Application Package (Manifest) Customizations
+
+## Application Content-File Substitutions
+
+This customization facility replaces application settings and media files with ones having particular names found in a particular directory, set aside for the purpose.
+
+Specifically, the eligible substitutions are described by a configuration file, such that:
+
+  * any files in a particular directory
+  * with names matching one of the configuration file entries
+  * will be copied to platform build locations as designated in the configuration entry
+  * at the end of the build preparations phase.
 
 The facility is implemented using a cordova after_prepare build hook script: [.cordova/hooks/after_prepare/customize.js](https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/.cordova/hooks/after_prepare/customize.js)
 
-The key configuration file is json form: [custom/elements.json](https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/elements.json):
+The content-file substitutions configuration file is json: [custom/elements.json](https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/elements.json):
 
-The customization repertoire is extended by adding new item entries.
+The customization repertoire is extended by adding new entries.
 
 The facility is used by including items with file names (and content) matching one of the entries, in the folder specified by the ``GetCustomElementsFrom`` field, and doing a build.
 
