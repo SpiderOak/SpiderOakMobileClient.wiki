@@ -108,6 +108,10 @@ When running the app on a desktop using a device simulator, you can connect the 
 :* <code>--allow-file-access-from-files --allow-http-access-from-files --disable-web-security --enable-file-cookies</code>
 ;
 
+=== Custom branding ===
+
+See [[White-label-App-Customization]].
+
 = Architectural Documents =
 
 ; [[Web Storage API JSON Data Structures]]
