@@ -9,9 +9,9 @@ The application includes (mostly) build-time customization facilities, by which 
 
 Subject strings not found in either file are returned as is.
 
-NOTE WELL that the intended means for customizing strings is not to make changes to www/customAppStrings.json, but instead make changes to a copy that you put in ``custom/brand/customAppStrings.json``.  Then the content-file substitutions facility, described [below](#application-content-file-substitutions), will substitute the custom copy for the default ``www/customAppStrings.json`` on in the build, at build time.
+NOTE WELL that the intended means for customizing strings is not to make changes to ``www/customAppStrings.json``, but instead make changes to a copy that you put in ``custom/brand/customAppStrings.json``.  Then the content-file substitutions facility, described [below](White-label-App-Customization#application-content-file-substitutions), will substitute the custom copy for the default ``www/customAppStrings.json`` on in the build, at build time.
 
-The ``www/appStrings.json`` file serves as a reference for the repertoire of available, customizable strings.
+We should continue to explicitly include customizable strings to ``www/appStrings.json``, so that it serves as a comprehensive reference for the repertoire of available ones.
 
 ## Application Package (Manifest) Customizations
 
