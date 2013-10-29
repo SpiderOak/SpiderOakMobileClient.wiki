@@ -52,6 +52,10 @@ Essentially:
 * When ready to merge, submit a pull request.  This enables others to review your changes, which is suitable for everything except very small changes.
 * When the changes are well assured, someone resolves the pull request and the feature becomes a part of the master.
 
+Add notes about ongoing development obstacles and issues to
+[[Ongoing-Development-Issues.mediawiki]], and check there for ongoing
+gotchas.
+
 == Running, Testing, and Debugging ==
 
 <code>Grunt</code> is our operations command facility.  The top level file, <code> Gruntfile.js </code>, specifies the grunt task recipes. Grunt automation is also key to our continuous integration setup, at [https://travis-ci.org/SpiderOak/SpiderOakMobileClient Travis CI].

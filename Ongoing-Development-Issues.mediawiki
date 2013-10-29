@@ -1,0 +1,4 @@
+- As of 2013-10-29, we're stuck at mocha version 1.8.2 and mocha-phantomjs
+  v 2.0.3 because there are
+  [https://github.com/metaskills/mocha-phantomjs/issues/73 known bugs] that
+  preventing advancing them further.
