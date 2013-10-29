@@ -53,7 +53,7 @@ Essentially:
 * When the changes are well assured, someone resolves the pull request and the feature becomes a part of the master.
 
 Add notes about ongoing development obstacles and issues to
-[[Ongoing-Development-Issues.mediawiki]], and check there for ongoing
+[[Ongoing-Development-Issues]], and check there for ongoing
 gotchas.
 
 == Running, Testing, and Debugging ==
