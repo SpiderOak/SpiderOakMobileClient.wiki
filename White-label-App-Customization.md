@@ -9,9 +9,22 @@ The application includes (mostly) build-time customization facilities, by which 
 
 Subject strings not found in either file are returned as is.
 
-NOTE WELL that the intended means for customizing strings is not to make changes to ``www/customAppStrings.json``, but instead make changes to a copy that you put in ``custom/brand/customAppStrings.json``.  Then the content-file substitutions facility, described [below](White-label-App-Customization#application-content-file-substitutions), will substitute the custom copy for the default ``www/customAppStrings.json`` on in the build, at build time.
+<dl>
+<dt> To commission a particular string for customization: </dt>
+<dd> Include the default string text and its presentation in <code>www/appStrings.json</code>. That file thereby serves as a comprehensive repertoire of the all the available customizable strings.
+</dd>
+<dd> Refer to the string in program and template text by using a call to the <code>s</code> function, passing the default form of the string as the parameter.
+<ul>
+<li> E.g., in regular js code: <code>s("SpiderOak Hive")</code></li>
+<li> or in a template: <code>{{= s("SpiderOak Hive") }}</code></li>
+</ul>
+</dd>
 
-We should continue to explicitly include customizable strings to ``www/appStrings.json``, so that it serves as a comprehensive reference for the repertoire of available ones.
+<dt> To provide a version of the string's presentation for a particular custom build: </dt>
+<dd> Provide an entry for that string in <code>custom/brand/customAppStrings.json</code>.</dd>
+</dl>
+
+**NOTE WELL**: the intended means for customizing strings is not to make changes to <code>www/customAppStrings.json</code>, but instead make changes to a copy that you put in <code>custom/brand/customAppStrings.json</code>.  Then the content-file substitutions facility, described [below](White-label-App-Customization#application-content-file-substitutions), will substitute the custom copy for the default ``www/customAppStrings.json`` on in the build, at build time.
 
 ## Application Package (Manifest) Customizations
 
