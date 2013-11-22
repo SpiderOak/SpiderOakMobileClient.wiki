@@ -1,6 +1,6 @@
 = Development Tooling and Procedures =
 
-Here are app development details and pointers useful beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].  We assume acquaintance with the fundamental web technologies - HTML5, Javascript, CSS, HTTP, JSON, and so forth, and currently the building and debugging instructions assume a Mac development platform.
+Here are app development details and pointers, beyond the installation and basic development instructions found in the app repository's [/SpiderOak/SpiderOakMobileClient/blob/master/README.md README.md].  We assume acquaintance with the fundamental web technologies - HTML5, Javascript, CSS, HTTP, JSON, etc - and currently the building and debugging instructions assume a Mac development platform.
 
 == Fundamental Infrastructure ==
 
