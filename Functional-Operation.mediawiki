@@ -42,6 +42,10 @@ The login conduct for the pending account ensues.
 
 See, conversely, the <a href="#wiki-Application_Entry__Clean_Slate">Application Entry - Clean Slate</a>
 
+== Application Exit ==
+
+(Android only.) When in the top level of one of the main sections, hitting the device Back button twice in quick succession will exit the app. A brief message will flash on the screen after the first hit of the device Back button, and the exit will happen if the button is hit again before the message disappears (1 second).
+
 == The Action Bar ==
 
 The Action Bar is a black bar on the top of every screen except <a href="#wiki-Application_Entry__Clean_Slate>the Login screen</a> and (mostly) <a href="#wiki-The_Menu_Sheet>the Menu Sheet</a>. It has a "Back" button in the upper left corner, and on some screens it includes context-specific action buttons on the right hand side.  I'll detail them when present.
@@ -224,6 +228,7 @@ Invoking any content-handling action on a file registers that file in the Recent
 *; Remember me
 *: Tapping on <code>No | Yes</code> button toggles 
 * Primary Server section
+* Passcode section: present only if logged in:
 *: ...
 * Version
 *: Version
@@ -238,7 +243,42 @@ Really just a screen with text.
 
 === Account Details screen ===
 
+=== Passcode Settings screen ===
+
+See the Passcodes and Application Resumption section, below, for details.
+
 === Logout transition ===
 ''Some recents and favorites are removed on logout, so info private to authenticated operation is not leaked to unauthenticated operation.  The exact particulars need to be described, and checked.''
 
 ''Similar holds for details about what share rooms are conveyed from non-authenticated session into authenticated sessions, and vice versa.''
+
+=== Passcodes and Application Resumption ===
+
+Each account can have a distinct, four-digit passcode and passcode timeout associated with each device.  At specific moments in operation of the application, in order to easily authenticate the user, the application challenges the user to present the passcode.
+
+Those moments are:
+
+* Return the application after switching to another one, if the amount of time away has been longer than the selected passcode timeout
+* Access to most actions that change the passcode
+* Upon changing the passcode, reentering the new one to confirm that what was entered is what was intended
+
+When the passcode challenge is being used to protect access to a logged in account upon return to the app, the passcode can be bypassed by tapping an X in the upper right of the challenge screen.  Upon confirming the bypass the application will logout of the current account and the user will be returned to the application login screen.
+
+Any time that the user attempts to satisfy a passcode challenge and fails, they are presented with a notice of the number of immediately successive failure and that the limit is 5. After five successive failure the application logs out of the current account and returns to the login screen, as with passcode bypass, above.
+
+In either case where the challenge was bypassed, the next time that the logged-out account is logged in (on that device), the user will be notified that they had been logged out due to passcode challenge bypass, and offered the choice of retaining or abandoning their current passcode.
+
+The settings screen has an entry for the account passcode when the account is logged in. The entry indicates whether or not the current account has an assigned passcode.
+
+* If the account does not have an assigned passcode, then selecting the item prompts for the passcode and confirmation, and if they're identical then the user is returned to the main settings screen with the passcode indicated active
+* If the account does have an assigned passcode, then selecting the item prompts the user for the current passcode. If the correct passcode is entered, the user is brought to the passcode details screen.
+
+The passcode details screen:
+
+* Turn Passcode Off - if the user satisfies another passcode challenge, then the passcode is deactivated. They are returned to the main settings screen.
+* Change Passcode - if the user satisfies the passcode challenge, then they are prompted to provide and confirm a new passcode.
+* Require Passcode - this is a timeout, which defaults to Immediately, and also allows for 1, 5, and 15 minutes, and 1 and 4 hours. The user does not have to satisfy the passcode challenge to change the timeout.
+
+  When changing the timeout, the user has to hit the back button to return to the passcode settings screen.
+
+  When the timeout is other than immediate, than the user is challenged with the passcode, on returning after suspending the app, only if the return occurs more than the specified timeout since the suspension.
