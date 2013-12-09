@@ -277,8 +277,5 @@ The passcode details screen:
 
 * Turn Passcode Off - if the user satisfies another passcode challenge, then the passcode is deactivated. They are returned to the main settings screen.
 * Change Passcode - if the user satisfies the passcode challenge, then they are prompted to provide and confirm a new passcode.
-* Require Passcode - this is a timeout, which defaults to Immediately, and also allows for 1, 5, and 15 minutes, and 1 and 4 hours. The user does not have to satisfy the passcode challenge to change the timeout.
-
-  When changing the timeout, the user has to hit the back button to return to the passcode settings screen.
-
-  When the timeout is other than immediate, than the user is challenged with the passcode, on returning after suspending the app, only if the return occurs more than the specified timeout since the suspension.
+* Require Passcode - this sets a timeout period within which the user will not be passcode-challenged upon returning to the app after suspending. It defaults to Immediately, and can be set to 1, 5, and 15 minutes, and 1 and 4 hours.
+** When changing the timeout, the user has to hit the back button to return to the passcode settings screen.
