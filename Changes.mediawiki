@@ -13,6 +13,7 @@ This is a place to draft details for release notes.
 **  menusheet closes more reliably on exposed content view taps
 **  Deactivating Stay logged in settings properly holds
 **  Account details now properly includes sizes and devices
+**  Support for Android 4.4
 * Many UI changes, notably:
 **  logout button moved to settings screen (urgh)
 **  default icons
