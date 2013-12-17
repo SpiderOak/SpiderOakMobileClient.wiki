@@ -4,6 +4,7 @@ This is a place to draft details for release notes.
 
 * iOS, Android, Blackberry, all running from single code base
 * Optional 4-digit app access passcode, on account device logins
+* Image previews
 * better OS integration - file handling, preview, sharing, etc
 * Many bug fixes, notably:
 **  marking hive files as favorites no longer hangs application
@@ -12,9 +13,9 @@ This is a place to draft details for release notes.
 **  menusheet closes more reliably on exposed content view taps
 **  Deactivating Stay logged in settings properly holds
 **  Account details now properly includes sizes and devices
-* Many cosmetic changes, notably:
+* Many UI changes, notably:
 **  logout button moved to settings screen (urgh)
-**  default and content preview icons
+**  default icons
 **  more immediate indication of app loading
 **  (iOS) advanced login moved!
 **  app exit protection - double hit back button
