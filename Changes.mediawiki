@@ -1,0 +1,44 @@
+This is a place to draft details for release notes.
+
+== 2.9.0-beta.2, as of 2013-12-17 ==
+
+          change notes:
+* iOS, Android, Blackberry, all running from single code base
+* Optional 4-digit app access passcode, on account device logins
+* better OS integration - file handling, preview, sharing, etc
+* Many bug fixes, notably:
+**  marking hive files as favorites no longer hangs application
+**  "Send Link" of storage urls corrected
+**  (Android) apk backup inhibited, to prevent private info leakage
+**  menusheet closes more reliably on exposed content view taps
+**  Deactivating Stay logged in settings properly holds
+**  Account details now properly includes sizes and devices
+* Many cosmetic changes, notably:
+**  logout button moved to settings screen (urgh)
+**  default and content preview icons
+**  more immediate indication of app loading
+**  (iOS) advanced login moved!
+**  app exit protection - double hit back button
+**  "Stay logged in" instead of "Remember me"
+**  password-protected ShareRoom authentication shimmy gone etc!
+
+== 2.0.3-beta.1, as of 2013-08-02 ==
+
+* Marking as favorite any files within the SpiderOak Hive section hangs the application - https://github.com/SpiderOak/SpiderOakMobileClient/issues/325
+* "Send Link" of storage urls has an extra, incorrect slash after the domain - https://github.com/SpiderOak/SpiderOakMobileClient/issues/323
+* Customizable branding - https://github.com/SpiderOak/SpiderOakMobileClient/pull/311 - plus several of follow-on extensions of the framework
+* Many internal revisions, as part of architectural hygiene maintenance.
+
+== 2.0.2 full, as of 2013-07-24 ==
+
+* Properly handle common and uncommon (non-basic multilingual plane) UTF8 charsets. May settle across-the-board password problems on Android 2.2
+* This will probably be the last Android 2.2-compatible release.
+* Blue logins
+* "my" password-protected share rooms
+* Status info in error messages
+* More file-handler types
+
+== 2.0.0 Reboot ==
+* New, completely revamped
+* Hive, passworded share rooms, ...
+* Open source: https://github.com/SpiderOak/SpiderOakMobileClient
