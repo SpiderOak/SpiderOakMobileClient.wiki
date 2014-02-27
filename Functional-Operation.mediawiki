@@ -1,23 +1,23 @@
 == Application Entry - Clean Slate ==
 
-"Clean Slate" = no pending "remembered" login.  Note that login screen is only one that lacks action bar (black bar with a menu button) at top.
+"Clean Slate" = no pending "Stay logged in" session.  Note that login screen is only one that lacks action bar (black bar with a menu button) at top.
 
 # brief or no splash screen (SpiderOak emblem)
 # then Login screen
 
-See, conversely, the <a href="#wiki-Application_Entry__With_remembered_login_pending">Application Entry - With remembered login pending</a>
+See, conversely, the <a href="#wiki-Application_Entry__With_Stay_logged_in_pending">Application Entry - With "Stay logged in" session pending</a>
 
 === Login screen actions ===
 
 ; Use <code>Log in</code> button:
 * Fill in username and password (password characters are hidden)
-* Elect whether or not to set remember button
+* Elect whether or not to set "Stay logged in" button
 * Hit Log in button
-** If <code>Remember me</code> is checked *and* it's the first time you are using it with the selected account, you're conveyed to a "Please note" caution screen.
+** If <code>Stay logged in</code> is checked *and* it's the first time you are using it with the selected account, you're conveyed to a "Please note" caution screen.
 *** Either choice you make on this screen will continue the login. The choice effects the conduct of the application next time it is started.
-*** The effect of hitting <code>Ok, I understand</code> is that you will automatically be logged into this account next time in subsequent times that the app is restarted, until you explicitly log out (or unless you alter the "remember me" status using the settings section).
+*** If you choose <code>Ok, I understand</code>, then you will automatically be logged into this account when the app is restarted, until you explicitly log out, or if you alter the "Stay loged in" status using the settings section.
 *** If you select <code>Forget it, Forget me</code>, then quitting the app (without logging out from this login) and restarting it will place you in the login screen.
-*** Regardless, subsequent attempts to log in ''to this account'' with "Remember me" active will ''not'' present this caution screen.
+*** Regardless, subsequent attempts to log in ''to this account'' with "Stay logged in" active will ''not'' present this caution screen.
 *** ''(I wonder how testing of these behaviors will be included in a formal testing agenda?)''
 ** On continuing a login past those preliminaries, or  a transient <code>Please wait // Authenticating</code> // scrolling dots animation black "toast" box
 ** and then either the Hive view, if the account has SpiderOak hive, or the account's Devices view
@@ -36,7 +36,7 @@ See, conversely, the <a href="#wiki-Application_Entry__With_remembered_login_pen
 
 ; Note that the [https://spideroak.com/business/ enterprise (blue)] login process is slightly different, internally, than that of Orange, so at least successful login should probably be tested, distinctly, on each.
 
-== Application Entry - With remembered login pending ==
+== Application Entry - With "Stay logged in" pending ==
 
 The login conduct for the pending account ensues.
 
@@ -62,10 +62,10 @@ The contents of the menu sheet vary depending on whether or not you are logged i
 
 * a SpiderOak Hive item
 * a Devices section, and
-* a Log Out item
+* a Log Out item - >>> no - logout moved to settings page.
 
-Conversely, when not logged-in, the menu sheet includes the above, but:
-* a Log In item, instead of the Log Out item
+When not logged-in, the menu sheet includes the above, but with the
+addition of a Log In item.
 
 In both situations, there is a Sections part with these items:
 * ShareRooms
@@ -161,7 +161,7 @@ SpiderOak users can select folders, from among those included in their device ba
 
 Each SpiderOak account has a selected Share ID, which is associated with every ShareRoom created in the account. Each ShareRoom has a distinct Room Key.  People obtain access to each Share Room using its unique Share ID and Room Key.
 
-ShareRooms can optionally have an additional password, required for access to the contents of the ShareRoom.
+ShareRooms can optionally have their own passwords, required for access to the contents of the ShareRoom.
 
 The comprehensive list of ShareRooms associated with a SpiderOak account is available only to users logged in to the account.  That way they can choose to whom they reveal the the details - Share ID and unique Room Key, as well as optional password - of the individual ShareRooms.
 
@@ -179,7 +179,7 @@ My ShareRooms is a navigable list of SpiderOak ShareRooms belonging to the curre
 ; To add a Public ShareRoom to the roster:
 : Use the "+" button in the upper-right of the screen.
 : You will be brought to a screen with fields for the desired ShareRoom's Share ID and Room Key.
-:* If the "Remember" switch is active when you add the ShareRoom, the entry will be retained across application sessions.  See <a href="#Remembering">Remembering</a>, below, for more details.
+:* If the "Stay logged in" switch is active when you add the ShareRoom, the entry will be retained across application sessions.  See <a href="#Remembering">Remembering</a>, below, for more details.
 : Entering the the correct values will add an item for the ShareRoom. That item will either show the description of the ShareRoom, if it's not password protected, or else the a lock icon followed by the Share ID and Room Key, italicized, if it is.  See <a href="#Password-Protected-ShareRooms">Password Protected ShareRooms</a>, below, for more details.
 
 ; To remove a ShareRoom from the list:
@@ -223,9 +223,12 @@ Invoking any content-handling action on a file registers that file in the Recent
 *: Send Feedback item
 *; Tapping on it launches ?mail composition?
 * Account section: present only if logged in:
-*; Account - reveals 
-*: Tapping on it goes to Account Details screen
-*; Remember me
+*; Name - full name associated with current account's 
+*: Tapping on it goes to Account Details screen, which includes:
+** Name (again)
+** Username: official username for the account
+** Used: amount of storage used
+*; Stay logged in
 *: Tapping on <code>No | Yes</code> button toggles 
 * Primary Server section
 * Passcode section: present only if logged in:
