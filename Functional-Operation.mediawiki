@@ -15,8 +15,8 @@ See, conversely, the <a href="#wiki-Application_Entry__With_Stay_logged_in_pendi
 * Hit Log in button
 ** If <code>Stay logged in</code> is checked *and* it's the first time you are using it with the selected account, you're conveyed to a "Please note" caution screen.
 *** Either choice you make on this screen will continue the login. The choice effects the conduct of the application next time it is started.
-*** If you choose <code>Ok, I understand</code>, then you will automatically be logged into this account when the app is restarted, until you explicitly log out, or if you alter the "Stay loged in" status using the settings section.
-*** If you select <code>Forget it, Forget me</code>, then quitting the app (without logging out from this login) and restarting it will place you in the login screen.
+*** If you accept with <code>Ok, I understand</code>, then subsequent restarts of the app will return to this login, until you explicitly log out. You can cancel the "Stay logged in" behavior in the settings section.
+*** If you select <code>Forget it, Forget me</code>, then quitting the app and restarting it will place you in the login screen.
 *** Regardless, subsequent attempts to log in ''to this account'' with "Stay logged in" active will ''not'' present this caution screen.
 *** ''(I wonder how testing of these behaviors will be included in a formal testing agenda?)''
 ** On continuing a login past those preliminaries, or  a transient <code>Please wait // Authenticating</code> // scrolling dots animation black "toast" box
