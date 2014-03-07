@@ -1,9 +1,15 @@
 == Application Entry - Clean Slate ==
 
-"Clean Slate" = no pending "Stay logged in" session.  Note that login screen is only one that lacks action bar (black bar with a menu button) at top.
+"Clean Slate" = no pending "Stay logged in" session.  Note that login view is only one that lacks action bar (black bar with a menu button) at top.
 
-# brief or no splash screen (SpiderOak emblem)
-# then Login screen
+# Brief or no splash view (SpiderOak emblem)
+# If this is a first-time-on-device (or first reinstalled) use of the Orange (SpiderOak-branded) app, then a preliminary view with links to "Need an account..." view and a button that leads to the real login view.
+# If this is a launch of the Blue/Enterprise-branded app, and there is no value in the server setting, then the user is presented with a alert that they need to set the server, and left in the server-setting view when they tap "Ok".
+# On any other non-kept-account entry, then the user is left directly in the Login view
+
+(In transition separating Blue/Enterprise from Orange/SpiderOak-branded app
+versions, launches of the Orange version that have a residual
+alternate-server setting will prompt for changing the server.)
 
 See, conversely, the <a href="#wiki-Application_Entry__With_Stay_logged_in_pending">Application Entry - With "Stay logged in" session pending</a>
 
@@ -230,7 +236,7 @@ Invoking any content-handling action on a file registers that file in the Recent
 ** Used: amount of storage used
 *; Stay logged in
 *: Tapping on <code>No | Yes</code> button toggles 
-* Primary Server section
+* Primary Server section - only in Blue, not in Orange
 * Passcode section: present only if logged in:
 *: ...
 * Version
