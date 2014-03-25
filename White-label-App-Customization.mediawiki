@@ -37,13 +37,13 @@ Current version: https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/
 
 <code>custom/brand_elements.json</code> specifies the synthesis of all the project's platform-specific build manifests. It obtains the brand-specific for the synthesized manifests current brand's project_config.json, described in [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#brandsproject_configjson the next section]
 
-The json object is an array consisting of array elements that each specifies the subject manifest, or other build-configuration file, and the interpolations in that manifest. The elements are, in order:
+The json object is an array consisting of objects that each specifies transformations of a structured manifest (or other build-configuration) file. The constituents of each of these objects are:
 
-* The path of the manifest file, relative to the repository root
-* An array of interpolations specifications, each of which identifies:
-*# The particular <code>./custom/brand/project_config.json</code> field whose value will be interpolated into...
-*# The tag of the manifest file identified by this path specification.  The path specification is interpreted according to the type of the manifest file - an elementtree XPath-style path for XML files, and a PList field for plist files.
-*# An optional attribute identifier, for XML manifests where the value is to be interpolated into the targeted tag attribute, rather than its text content.
+* <code>subject</code>: The path of the subject file, relative to the repository root
+* <code>transforms</code>: An array of interpolation specifications to be applied to the subject file. Each interpolation spec is an object with elements:
+** <code>field</code>: The name of the  <code>./custom/brand/project_config.json</code> field whose value will be interpolated, into...
+** <code>tagPath</code>: The path specifier of the tag to receive the interpolation.  The path is interpreted according to the type of the manifest file - an elementtree XPath-style path for XML files, and a PList field name for plist files.
+** <code>attribute</code>: An optional attribute identifier, for XML manifests where the value is to be interpolated into the targeted tag attribute, rather than its text content.
 
 == custom/brands/*/project_config.json ==
 
