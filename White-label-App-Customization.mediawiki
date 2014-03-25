@@ -33,7 +33,7 @@ Item 1, <code>./custom/brand_elements.json</code>, is an array whose top-level e
 
 * The path of the manifest file, relative to the repository root
 * An array of interpolations specifications, each of which identifies:
-*# The particular <code>./custom/brand/project_config.json</code> field into which the value will be interpolated
+*# The particular <code>./custom/brand/project_config.json</code> field whose value will be interpolated into...
 *# The tag of the manifest file identified by this path specification.  The path specification is interpreted according to the type of the manifest file - an elementtree XPath-style path for XML files, and a PList field for plist files.
 *# An optional attribute identifier, for XML manifests where the value is to be interpolated into the targeted tag attribute, rather than its text content.
 
