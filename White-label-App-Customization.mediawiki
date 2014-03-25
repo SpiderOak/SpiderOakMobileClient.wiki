@@ -35,7 +35,9 @@ These files are used by the <code>grunt brand:*</code> commands to prepare the p
 
 Current version: https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brand_elements.json
 
-<code>custom/brand_elements.json</code> specifies the synthesis of all the project's platform-specific build manifests. It obtains the brand-specific for the synthesized manifests current brand's project_config.json, described in [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#brandsproject_configjson the next section]
+<code>custom/brand_elements.json</code> specifies the synthesis of all the project's platform-specific build manifests. It obtains the brand-specific for the synthesized manifests current brand's project_config.json, described in [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#brandsproject_configjson the next section].
+
+This file will need to be revised only when there are new platform build manifests to add, or the format of existing one has changed.
 
 The json object is an array consisting of objects that each specifies transformations of a structured manifest (or other build-configuration) file. The constituents of each of these objects are:
 
@@ -50,6 +52,10 @@ The json object is an array consisting of objects that each specifies transforma
 Default version (SpiderOak brand): https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/SpiderOak/project_config.json
 
 <code>custom/brands/*/project_config.json</code> identifies the brand-specific project identifiers necessary for the various platform-specific manifests files synthesized in the previous section,  [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#custombrand_elementsjson custom/brand_elements.json].
+
+A new instance of this file will need to be created for each new brand.
+
+It's possible that a new platform will require new manifest fields, which will require changing existing project_config.json files, but this should be very rare.
 
 Here are the fields that must be provided in this file for each brand configuration:
 
