@@ -2,16 +2,16 @@
 
 Mixing brand-specific customization into our cross-platform infrastructure involves two distinct levels of tailoring:
 
-# Application package brand selection: At the top level is project configuration, in which a package of brand-specific settings is selected for the application repository clone, so that those brand settings are used when any of the platform builds are done. Application package brand selection is modal, persisting across builds until another brand is selected. You use <code>grunt brand</code> commands to assess and select the current brand selection for your app repository clone.
-# Within the brand selection is the collection of optional and appearance configurations for which the application code is parameterized, to take the brand-specific settings from the brand configuration.
+# Application package brand selection: At the top level is project configuration, in which a package of brand-specific settings is selected for the application repository clone, so that those brand settings are used when any of the platform builds are done. Use <code>grunt brand</code> commands to assess and select the current brand for builds of your clone.
+# Within the brand selection is the collection of operational and appearance parameters used by the application code.
 
 This document describes the configuration and operation of both the brand selection process and the brand-specific details.
 
 (We'll use <code>./</code> to denote the repository clone's root directory.)
 
-== Selecting Among Application Package Brands ==
+== Selecting Application Package Brand ==
 
-The <code>grunt brand</code> commands set or reveal the currently selected brand context of your clone. That context persists until you change the with another <code>grunt brand</code> setting command (or you manually alter the symlink by which the setting is implemented):
+The <code>grunt brand</code> commands set or reveal your repository clone's currently selected brand context. That selection persists until you change with another <code>grunt brand</code> setting command, or you manually alter the symlink by which the setting is implemented:
 
 * <code>grunt brand</code>: indicate the currently selected brand, according to the value of the symlink <code>./custom/brand</code>, and also indicate the selection of available brand configurations according to the directories present in <code>./custom/brands/</code>.
 * <code>grunt brand:<brand name></code>: Configure the app repositor clone so that its <code>./custom/brand</code> symlink points to the desired brand packaging in the subdirectory of <code>./custom/brands/</code> named <code><brand name></code>. It's an error if there is no such subdirectory.
@@ -22,12 +22,12 @@ If the none of the <code>./custom/brands</code> subdirectories have the specifie
 
 If the <code>grunt brand:...</code> command causes changes of the brand configuration (or reasserts the current one), then the project manifests for the various platforms are synthesized from templates and interpolation of brand-specific values.  Then the cordova platforms are reconstituted, so that they reflect those brand-specific values.
 
-<code>./custom/brands/</code> is where the <code>grunt brand:<brand name></code> command looks for the named brand directory. That's the place to gather the various brands for which you want to build your application. Copy, clone, or symlink directories containing your various brands' artifacts within it.
+<code>./custom/brands/</code> is where the <code>grunt brand:<brand name></code> command looks for the named brand directory. That's the place to gather the various brands for which you want to build your application. Copy, clone, or symlink directories, there, containing your various brands' artifacts.
 
-There are two primary aspects to configuring the build, represented in two specification files:
+There are two primary aspects to configuring the build branding, conveyed by two specification files:
 
 # Identification of the adjustments to be made to each of the platform-specific build manifests, in: <code>./custom/brand_elements.json</code>
-# The brand-specific values for each brand configuration, provided for plugging in to the platform manifests, in: <code>./custom/brands//project_config.json</code>.
+# The brand-specific values for each brand configuration, provided for plugging in to the platform manifests, in each brand's configuration directory: <code>./custom/brands//project_config.json</code>.
 
 Item 1, <code>./custom/brand_elements.json</code>, is an array whose top-level elements are, themselves, arrays that specify the manifest or other build-configuration file, and the interpolations in that manifest. Specifically:
 
