@@ -1,3 +1,5 @@
+= Overview =
+
 Mixing brand-specific customization into our cross-platform infrastructure involves two distinct levels of tailoring:
 
 # Application package brand selection: At the top level is project configuration, in which a package of brand-specific settings is selected for the application repository clone, so that those brand settings are used when any of the platform builds are done. Use <code>grunt brand</code> commands to assess and select the current brand for builds of your clone.
