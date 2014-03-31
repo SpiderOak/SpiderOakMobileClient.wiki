@@ -63,7 +63,7 @@ gotchas.
 Our repertoire of grunt commands is evolving as we develop, so get the recipe listing (described first, below) to see what's current, and/or read Gruntfile.js for the details. Here are some of the prominent commands:
 
 {|
-! Action
+! <code> grunt ... </code> Action
 ! Requirements
 ! Effect
 |-
@@ -85,7 +85,13 @@ Our repertoire of grunt commands is evolving as we develop, so get the recipe li
 |-
 | <code> grunt yolo:ios</code><br/><code> grunt yolo:android </code>
 | ''Mac, recent Xcode'' <br/> ''Android SDK''
-| Like the <code> debug </code> command, but skip the tests to work around failing tests. Be sure to run and fix the tests passing before you request pushing your branch to master!
+| The same as <code> debug </code> command, except skip the tests to work
+around failing tests. Be sure to run and ensure the tests pass before you
+request a pull of your branch to master!
+|-
+| <code>grunt brand:<name> </code>
+| A proper config dir <code> <name> </code> in <code> custom/brands </code>
+| Configure the repo clone to use <code> custom/brands/name/ </code> as the build brand. If the repo was not already configured for that, then the clone's cordova build environment is re-fabricated to use that brand. See [[White-label-App-Customization]] for details.
 |-
 | Drop <code> www/index.html </code> in simulator webkit browser.
 | ''Run default composition using <code> grunt </code> sans args''
@@ -116,7 +122,7 @@ When running the app on a desktop using a device simulator, you can connect the 
 
 === Custom branding ===
 
-See [[White-label-App-Customization]].
+See <code> grunt brand ... </code> command mentioned above, and [[White-label-App-Customization]] for details.
 
 = Architectural Documents =
 
