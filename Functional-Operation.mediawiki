@@ -257,7 +257,7 @@ Really just a screen with text.
 See the Passcodes and Application Resumption section, below, for details.
 
 === Logout transition ===
-''Some recents and favorites are removed on logout, so info private to authenticated operation is not leaked to unauthenticated operation.  The exact particulars need to be described, and checked.''
+Recents and Favorites are removed on logout, so info private to authenticated operation is not leaked to unauthenticated operation.  Upon logging back in, Favorites are returned but Recents are not.
 
 ''Similar holds for details about what share rooms are conveyed from non-authenticated session into authenticated sessions, and vice versa.''
 
