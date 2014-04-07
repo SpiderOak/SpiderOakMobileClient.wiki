@@ -7,6 +7,6 @@ The server, and our mobile application's communication with it, are arranged to 
 * The moment your browsing session ends, your password is destroyed and no further trace remains
 * Access to the server is highly restricted to a few selected !SpiderOak personnel
 
-Despite these precautions, we want to be clear that the server is used in mobile (and web) access, which mean that your credentials and unencrypted content travel beyond your device, albeit in carefully restricted ways, but contrary to !ZeroKnowledge principles.
+Despite these precautions, we want to be clear that the server is used by our mobile (and web) applications, which means that your credentials and unencrypted content will travel beyond your device, albeit in carefully restricted ways, but contrary to !ZeroKnowledge principles.
 
 As mobile devices become more capable we are working on implementing a full !ZeroKnowledge mobile client.
