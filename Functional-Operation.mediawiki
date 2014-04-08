@@ -67,8 +67,7 @@ The menu sheet is covered, by the main page sliding left, when you select one of
 The contents of the menu sheet vary depending on whether or not you are logged in.  When logged-in, it includes these items that are not present when not logged-in:
 
 * a SpiderOak Hive item
-* a Devices section, and
-* a Log Out item - >>> no - logout moved to settings page.
+* a Devices section
 
 When not logged-in, the menu sheet includes the above, but with the
 addition of a Log In item.
@@ -242,6 +241,7 @@ Invoking any content-handling action on a file registers that file in the Recent
 * Version
 *: Version
 *; Displays the current release version
+* Logout button
 === Server ===
 * Change while not logged in
 * Change while logged in
