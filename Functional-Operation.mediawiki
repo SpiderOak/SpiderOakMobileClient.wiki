@@ -158,7 +158,7 @@ The app's SpiderOak Hive section provides read-only access to the items in the c
 
 === Device section ===
 
-Below the SpiderOak Hive entry in the the Menu Sheet is a list of items, each representing one of the devices registered for the currently authenticated account.  The devices include icons indicating the logo of the operating system of the device's host computer.  (Don't be diverted by the Linux mascot penguin, Tux's, similarity to a friendly Darth Vader.  "Darth Tux.")
+Below the SpiderOak Hive entry in the the Menu Sheet is a list of items, each representing one of the computers - identified as "devices" - registered for backups in the currently authenticated account.  The device entries include the respective logos of the device's operating system.
 
 Tapping then entry for a device closes the menu sheet and places you in a view of the files and folders at the device's top level.  You can perform all the <a href="#wiki-Content_Navigation">Content Navigation</a> and <a href="#wiki-Content_Handling">Content Handling</a> on the contents.
 
@@ -263,7 +263,7 @@ Recents and Favorites are removed on logout, so info private to authenticated op
 
 === Passcodes and Application Resumption ===
 
-Each account can have a distinct, four-digit passcode and passcode timeout associated with each device.  At specific moments in operation of the application, in order to easily authenticate the user, the application challenges the user to present the passcode.
+Any account can have a distinct, four-digit passcode and passcode timeout.  Those choices are local to the mobile device where you set them - they are set independently on different mobile devices.  At various moments in application operation, in order to easily authenticate the user, the application challenges the user to enter the passcode.
 
 Those moments are:
 
@@ -279,7 +279,7 @@ In either case where the challenge was bypassed, the next time that the logged-o
 
 The settings screen has an entry for the account passcode when the account is logged in. The entry indicates whether or not the current account has an assigned passcode.
 
-* If the account does not have an assigned passcode, then selecting the item prompts for the passcode and confirmation, and if they're identical then the user is returned to the main settings screen with the passcode indicated active
+* If the account does not have an assigned passcode, then selecting the item prompts for the passcode and confirmation. If they're identical, then the user is returned to the main settings screen with the passcode indicated active
 * If the account does have an assigned passcode, then selecting the item prompts the user for the current passcode. If the correct passcode is entered, the user is brought to the passcode details screen.
 
 The passcode details screen:
