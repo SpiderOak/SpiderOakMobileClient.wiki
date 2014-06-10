@@ -1,39 +1,110 @@
-= Overview =
+== Overview ==
 
-Mixing brand-specific customization into our cross-platform infrastructure involves two distinct levels of tailoring:
+This document describes how to configure and switch between brand-specific app configurations, according to brand specification packages. There are two main sections:
 
-# Application package brand selection: At the top level is project configuration, in which a package of brand-specific settings is selected for the application repository clone, so that those brand settings are used when any of the platform builds are done. Use <code>grunt brand</code> commands to assess and select the current brand for builds of your clone.
-# Within the brand selection is the collection of operational and appearance parameters used by the application code.
+* [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Select_the_current_brand_using_the_code_grunt_brand_code_commands How to select the current brand using the <code>grunt brand</code> commands]
 
-This document describes the configuration and operation of both the brand selection process and the brand-specific details.
+* [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Specifying_a_brand Specifying a brand]
 
-(We'll use <code>./</code> to denote the repository clone's root directory.)
+== Select the current brand using the <code> grunt brand </code> commands ==
 
-= Build-Context Configuration =
+The <code>grunt brand</code> commands set or reveal your repository clone's currently selected brand configuration.
 
-The <code>grunt brand</code> commands set or reveal your repository clone's currently selected brand context. That selection persists until you change with another <code>grunt brand</code> setting command, or you manually alter the symlink by which the setting is implemented:
+(Relative paths are with respect to the repository root.)
 
-* <code>grunt brand</code>: indicate the currently selected brand, according to the value of the symlink <code>./custom/brand</code>, and also indicate the selection of available brand configurations according to the directories present in <code>./custom/brands/</code>.
-* <code>grunt brand:<brand name></code>: Configure the app repositor clone so that its <code>./custom/brand</code> symlink points to the desired brand packaging in the subdirectory of <code>./custom/brands/</code> named <code><brand name></code>. It's an error if there is no such subdirectory.
-* <code>grunt brand:-</code>: Iff the app repository clone has no currently configuration, then configure it for the default (SpiderOak) brand. If there is a valid, established brand, this informs you of that fact, and what it is. (This is command is used at the end of <code>npm install</code>, so that installing ensures there is some brand configuration, without disrupting the current one, if any.)
-* <code>grunt brand:!</code>: Reassert the current brand configuration, going through the whole process, including reconstituting the cordova platforms, etc.
+; <code> grunt brand </code>
+: Identify the project's currently selected brand configuration, according to the <code>custom/brand/</code> symlink, and also the names of the available ones, as found in <code>custom/brands/</code>.
+; <code> grunt brand <brand name> </code>
+: Configure the project build environment to use the brand configuration found in the <code>grunt brand:<brand name></code> subdirectory of <code>custom/brands/</code>. If none have the specified brand name, then an error is emitted, along with a listing of the available brand names.
+; <code> grunt brand:- </code>
+: Iff the project build environment has no currently selected brand configuration, then configure it for the default (''SpiderOak'') brand. Otherwise, if there is a valid, established brand, this informs you of that fact, and what it is. (This is for use at the end of <code>npm install</code>, so that fresh project installation has a valid brand selection, while the existing selection, if any, is not disturbed in ensuing installs.)
+; <code> grunt brand:! </code>
+: Reassert the current brand configuration, if any, reconstituting the cordova platforms, etc, to rectify the build environment.
 
-If the none of the <code>./custom/brands</code> subdirectories have the specified brand name, then an error is emitted, and also a listing of the subdirectories.
+The brand selection is determined according to which of the subdirectories of <code>custom/brands/</code> symlink <code>custom/brand</code> points.
 
-If the <code>grunt brand:...</code> command causes changes of the brand configuration (or reasserts the current one), then the project manifests for the various platforms are synthesized from templates and interpolation of brand-specific values.  Then the cordova platforms are reconstituted, so that they reflect those brand-specific values.
+If the <code>grunt brand:...</code> command causes changes of the brand configuration (or reasserts the current one), then the project manifests for the various platforms are synthesized from templates and interpolation of brand-specific values.  Then the cordova platforms are reconstituted, so that the build environment includes those brand-specific values.
 
-The <code>grunt brand:<brand name></code> command looks in <code>./custom/brands/</code> for the specified <code><brand name></code> directory. That's the place to put your brand configurations - copy, clone, or symlink directories that contain your various brands' artifacts.
+Since the <code>grunt brand:<brand name></code> command looks in <code>custom/brands/</code> for the specified <code><brand name></code> directory, that's the place to put your brand configurations - copy, clone, or symlink directories that contain your various brands' artifacts.
 
-There are two primary aspects to configuring the build branding, conveyed by two specification files:
+== Specifying a brand ==
 
-# Identification of the adjustments to be made to each of the platform-specific build manifests - detailed in [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#custombrand_elementsjson the custom/brand_elements.json file format section], below.
-# The brand-specific values for each brand configuration, provided for plugging in to the platform manifests, in each brand's configuration directory - detailed in [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#custombrandsproject_configjson the custom/brands/*/project_config.json file format section], below.
+Brand configuration is complicated by the fact that some brand configuration has to be applied to configure the build environment, requiring reinitialization of the cordova platforms (which the <code> grunt brand:... </code> do), while the rest of the configuration takes effect within the course of the build process and application run.  
+
+Combined with that, there is the range of application characteristics which are being configured, including:
+
+* brand identifiers,
+* graphical appearance - look and feel,
+* and brand-specific operational functionality.
+
+As mentioned in the <code> grunt brand </code> commmands section, above, the elements of each available brand configuration reside in the subdirectories of the <code>custom/brands/</code> directory.
+
+=== Brand specification elements (table) ===
+
+This table identifies the various brand configuration elements, and their purpose. Follow the respective Section links to details.
+
+{|
+|-
+! rowspan="2" | Element
+! colspan="2" | Purpose
+|-
+! Processed by
+! Section link
+|-
+| colspan="4" | '''[https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Buildenvironment_Configuration Build-environment configuration]'''
+|-
+| rowspan="2" | '''custom/brand_elements.json''' <br>
+[https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brand_elements.json Current master version]
+| colspan="2" | Specify transformations to be applied to platform manifests. Transform parameters are taken from settings in brand-specific <code> project_config.json </code> files - see below.
+|-
+| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/scripts/BrandPackage.js scripts/BrandPackage.js]
+| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#custombrand_elementsjson_format custom/brand_elements.json format]
+|-
+| rowspan="2" | custom/brands/*/'''project_config.json'''
+<br> [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/SpiderOak/project_config.json Current] for the ''SpiderOak'' brand
+| colspan="2" | Brand-specific build-environment configuration, including brand manifest values, like project and brand name, and also path and package identifier of brand-specific plugins, if any.
+|-
+| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/scripts/BrandPackage.js scripts/BrandPackage.js]
+| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#custombrandsproject_configjson_format project_config.json format]
+|-
+| colspan="4" | '''[https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Build_and_runtime_settings Build- and run-time settings]'''
+|-
+| rowspan="2" | custom/brands/*/'''customAppStrings.json'''
+<br>  [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/Blue/customAppStrings.json Current for ''Blue'' brand]
+<br> Supercedes [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/customAppStrings.json www/customAppStrings.json] 
+<br>  ... which supplements [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/appStrings.json www/appStrings.json]
+| colspan="2" | Brand-specific text strings, where the brand configuration directory's ''customAppStrings.json'' settings override the defaults specified in www/appStrings.json.
+|-
+| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/src/helpers/customStrings.js src/helpers/customStrings.js]
+| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Application_text_substitutions Application text substitutions]
+|-
+| rowspan="2" | '''custom/elements.json''' <br>
+[https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/elements.json Current master version]
+| colspan="2" | Specify application settings and the locations of media files that are to be replaced with ones from the selected brand configuration directory.
+|-
+| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/.cordova/hooks/after_prepare/customize.js .cordova/hooks/after_prepare/customize.js]
+| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Application_ContentFile_Substitutions Application content-file substitutions]
+|-
+| rowspan="2" | custom/brands/*/'''custom_config.js''' <br>  [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/Blue/custom_config.js Current for ''Blue'' brand]
+<br> Supplements [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/custom_config.js www/custom_config.js]
+| colspan="2" | Brand-specific application code
+|-
+| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/.cordova/hooks/after_prepare/customize.js .cordova/hooks/after_prepare/customize.js]
+|
+|}
+
+=== Build-environment Configuration ===
+
+There are two primary aspects to configuring the build branding, applied by [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/scripts/BrandPackage.js scripts/BrandPackage.js] according to configuration specified by two files:
+
+# [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#custombrand_elementsjson the custom/brand_elements.json file format section] identifies the systematic adjustments to be made to each of the platform-specific build manifests
+# [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#custombrandsproject_configjson custom/brands/*/project_config.json] is where the brand-specific values for each brand configuration are put, for plugging in to the platform manifests.
 
 These files are used by the <code>grunt brand:*</code> commands to prepare the project repository to use a particular brand configuration.
 
-== custom/brand_elements.json ==
+==== custom/brand_elements.json format ====
 
-Current version: https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brand_elements.json
+[https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brand_elements.json Current version]
 
 <code>custom/brand_elements.json</code> specifies the synthesis of all the project's platform-specific build manifests. It obtains the brand-specific for the synthesized manifests current brand's project_config.json, described in [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#brandsproject_configjson the next section].
 
@@ -43,35 +114,35 @@ The json object is an array consisting of objects that each specifies transforma
 
 * <code>subject</code>: The path of the subject file, relative to the repository root
 * <code>transforms</code>: An array of interpolation specifications to be applied to the subject file. Each interpolation spec is an object with elements:
-** <code>field</code>: The name of the  <code>./custom/brand/project_config.json</code> field whose value will be interpolated, into...
+** <code>field</code>: The name of the  <code>custom/brand/project_config.json</code> field whose value will be interpolated, into...
 ** <code>tagPath</code>: The path specifier of the tag to receive the interpolation.  The path is interpreted according to the type of the manifest file - an elementtree XPath-style path for XML files, and a PList field name for plist files.
 ** <code>attribute</code>: An optional attribute identifier, for XML manifests where the value is to be interpolated into the targeted tag attribute, rather than its text content.
 
-== custom/brands/*/project_config.json ==
+==== custom/brands/*/project_config.json format ====
 
-Default version (SpiderOak brand): https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/SpiderOak/project_config.json
+[https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/SpiderOak/project_config.json Default version - SpiderOak brand]
 
 <code>custom/brands/*/project_config.json</code> identifies the brand-specific project identifiers necessary for the various platform-specific manifests files synthesized in the previous section,  [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#custombrand_elementsjson custom/brand_elements.json].
 
-A new instance of this file will need to be created for each new brand.
+An instance of this file is necessary for each brand. It dictates the brand-specific values for production of the various platform manifests, and also identifies the brand-specific plugins that should be situated when the brand is established and removed when switching away from this brand configuration.
 
-It's possible that a new platform will require new manifest fields, which will require changing existing project_config.json files, but this should be very rare.
+If a new platform requires new manifest fields, that will require changing existing project_config.json files.  This should be very rare.
 
-Here are the fields that must be provided in this file for each brand configuration:
+Here are the fields that must be provided in each brand-specific copy of this file:
 
-* <code>whatsthis</code>: Informal description of the file, for human readers
-* <code>projectName</code> The single-word label for the project - no white-space or punctuation.
-* <code>description</code> Very brief, one-sentence description of the software.
-* <code>identifier</code> The reverse-domain notation, globally-unique software identifier. This identifier will be used for all platform builds ''except'' Android and iOS, which, for legacy reasons, have their own, distinct identifier fields.
-* <code>androidIdentifier</code>: the reverse-domain notation identifier specifically for Android platform builds.
-* <code>iosIdentifier</code> The reverse-domain notation identifier specifically for iOS platform builds.
+* <code>whatsthis</code> - Informal description of the file, for human readers
+* <code>projectName</code> - The single-word label for the project - no white-space or punctuation.
+* <code>description</code> - Very brief, one-sentence description of the software.
+* <code>identifier</code> - The reverse-domain notation, globally-unique software identifier. This identifier will be used for all platform builds ''except'' Android and iOS, which, for legacy reasons, have their own, distinct identifier fields.
+* <code>androidIdentifier</code> - the reverse-domain notation identifier specifically for Android platform builds.
+* <code>iosIdentifier</code> - The reverse-domain notation identifier specifically for iOS platform builds.
+* <code> customPlugins </code> - A list of lists specifying the paired <code> cordova plugin add </code> - and  <code> cordova plugin remove ... </code> values for any plugins that are specific to this brand.
 
-
-= Build-Time Configurations =
+=== Build- and run-time settings ===
 
 The following brand-specific configurations are obtained by the application code when the application is built for a particular platform.
 
-== Application Text Substitutions ==
+==== Application text substitutions ====
 
 <code>src/helpers/customStrings.js</code> implements a facility for substituting custom strings for standard ones. It provides a function, abbreviated as window.s(), by which the strings to be replaced are expressed in code and templates.  The subject strings are compared against the collections dictated by some json configuration files, in decreasing order of precedence:
 
@@ -89,7 +160,7 @@ Subject strings not found in either file are returned as is.
 
 '''NOTE WELL''': Do ''not'' customize app strings by making changes to <code>www/customAppStrings.json</code>, but instead make changes to a copy that you put in <code>custom/brands/<brand name>/customAppStrings.json</code>.  Then the content-file substitutions facility, described [White-label-App-Customization#application-content-file-substitutions below], will substitute the custom copy for the default <code>www/customAppStrings.json</code> in the build, at build time.
 
-== Application Content-File Substitutions ==
+==== Application content-file substitutions ====
 
 This customization facility replaces application settings and media files with ones having particular names found in a particular directory, set aside for the purpose.
 
@@ -110,14 +181,14 @@ The facility is used by including items with file names (and content) matching o
 
 Here's the format of the <code>custom/elements.json</code> configuration file:
 
-* <code>Purpose</code>: describe the file
-* <code>GetCustomElementsFrom</code>: designate the directory for the custom versions
-* <code>Items</code>: an array of the customization candidate elements. Each element consiste of:
+* <code>Purpose</code> - describe the file
+* <code>GetCustomElementsFrom</code> - designate the directory for the custom versions
+* <code>Items</code> - an array of the customization candidate elements. Each element consiste of:
 ** <code>Phase</code> - defaults to <code>build</code>, for standard build configurations, or <code>package</code> for manifest-related actions to take in preparing the package for building.
-** Either <code>FileName</code> or the combination of <code>SourceFileName</code> and <code>TargetFileName</code>: the name of the file as it exists in the <code>GetCustomElementsFrom</code> folder and the target folder. <code>FileName</code> is used when the name is the same in both places. If it needs to have different names, use <code>SourceFileName</code> and <code>TargetFileName</code>, respectively.
-** <code>TargetFolder</code>: where in the build tree, relative to the respective platform roots, the target file belongs.
-** <code>Format</code>: Description of the file content medium, for the integrator (the facility doesn't check)
-** <code>Purpose</code>: More info for the integrator
-** <code>Platforms</code>: To which platforms the custom content belongs
+** Either <code>FileName</code> or the combination of <code>SourceFileName</code> and <code>TargetFileName</code> - the name of the file as it exists in the <code>GetCustomElementsFrom</code> folder and the target folder. <code>FileName</code> is used when the name is the same in both places. If it needs to have different names, use <code>SourceFileName</code> and <code>TargetFileName</code>, respectively.
+** <code>TargetFolder</code> - where in the build tree, relative to the respective platform roots, the target file belongs.
+** <code>Format</code> - Description of the file content medium, for the integrator (the facility doesn't check)
+** <code>Purpose</code> - More info for the integrator
+** <code>Platforms</code> - To which platforms the custom content belongs
 
 <code>custom_config.js</code> overrides default application configuration. It replaces the standard <code>custom_config.js</code> file, which in turn is used to extend the default <code>www/config.js</code> file.  Thus, it replaces any settings in the standard custom_config.js, and overrides only those settings from the standard <code>config.js</code>.
