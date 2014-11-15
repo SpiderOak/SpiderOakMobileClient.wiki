@@ -1,12 +1,12 @@
 == Introduction ==
 
-Aspects of the SpiderOak mobile client's appearance and its behavior are specific to the commercial or categorical brand for which the client is being built. This document describes how to specify and switch between brand-specific build configurations, according to brand specification packages. There are two main sections:
+Aspects of both the appearance and behavior of the SpiderOak mobile clients are specific to the commercial or categorical brand for which the client is being built. This document describes how to specify and switch between brand-specific build configurations, according to brand specification packages. There are two main sections:
 
 * [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Select_the_current_brand_using_the_code_grunt_brand_code_commands Operation: Select the current brand using the <code>grunt brand</code> commands]
 
 * [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Specifying_a_brand Specifying a brand]
 
-The [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Brand_specification_elements_table Brand specification elements table] provides a consolidated view of all the brand configuration components.
+The [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Brand_specification_elements_table Brand specification elements] provides a consolidated view of all the brand configuration components.
 
 == Operation: Select the current brand using the <code> grunt brand </code> commands ==
 
@@ -43,59 +43,39 @@ What's configured:
 
 Each available brand configuration resides in the subdirectories of the <code>custom/brands/</code> directory.
 
-=== Brand specification elements (table) ===
+=== Brand specification elements ===
 
-This table identifies the various brand configuration elements, and their purpose. Follow the respective Section links to details.
+This chart identifies the various brand configuration elements and purpose.
 
-{|
-|-
-! rowspan="2" | Element
-! colspan="2" | Purpose
-|-
-! Processed by
-! Section link
-|-
-| colspan="4" | '''[https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Buildenvironment_Configuration Build-environment configuration]'''
-|-
-| rowspan="2" | '''custom/brand_elements.json''' <br>
-[https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brand_elements.json Current master version]
-| colspan="2" | Platform manifests transformations, according to <code> project_config.json </code>.
-|-
-| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/scripts/BrandPackage.js scripts/BrandPackage.js]
-| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#custombrand_elementsjson_format custom/brand_elements.json format]
-|-
-| rowspan="2" | custom/brands/*/'''project_config.json'''
-<br> [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/SpiderOak/project_config.json Current] for the ''SpiderOak'' brand
-| colspan="2" | Brand-specific build-environment configuration, including brand manifest values, like project and brand name, and also path and package identifier of brand-specific plugins, if any.
-|-
-| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/scripts/BrandPackage.js scripts/BrandPackage.js]
-| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#custombrandsproject_configjson_format project_config.json format]
-|-
-| colspan="4" | '''[https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Build_and_runtime_settings Build- and run-time settings]'''
-|-
-| rowspan="2" | custom/brands/*/'''customAppStrings.json'''
-<br>  [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/Blue/customAppStrings.json Current for ''Blue'' brand]
-<br> Supercedes [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/customAppStrings.json www/customAppStrings.json] 
-<br>  ... which supplements [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/appStrings.json www/appStrings.json]
-| colspan="2" | Brand-specific text strings, where the brand configuration directory's ''customAppStrings.json'' settings override the defaults specified in www/appStrings.json.
-|-
-| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/src/helpers/customStrings.js src/helpers/customStrings.js]
-| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Application_text_substitutions Application text substitutions]
-|-
-| rowspan="2" | '''custom/elements.json''' <br>
-[https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/elements.json Current master version]
-| colspan="2" | Specify application settings and the locations of media files that are to be replaced with ones from the selected brand configuration directory.
-|-
-| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/.cordova/hooks/after_prepare/customize.js .cordova/hooks/after_prepare/customize.js]
-| [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Application_ContentFile_Substitutions Application content-file substitutions]
-|-
-| rowspan="2" | custom/brands/*/'''custom_config.js''' <br>  [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/Blue/custom_config.js Current for ''Blue'' brand]
-<br> Supplements [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/custom_config.js www/custom_config.js]
-| colspan="2" | Brand-specific application code
-|-
-| [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/.cordova/hooks/after_prepare/customize.js .cordova/hooks/after_prepare/customize.js]
-|
-|}
+* '''Build-environment configuration'''
+** <code>custom/brand_elements.json</code> ([https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brand_elements.json Current master version])
+*** ''Dictates'': Platform manifests transformations
+*** ''Combined with'': <code> project_config.json </code> (see below)
+*** ''Processed by'': [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/scripts/BrandPackage.js scripts/BrandPackage.js]
+*** ''See document section'': [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#custombrand_elementsjson_format custom/brand_elements.json format]
+
+** custom/brands/*/'''project_config.json''' ([https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/SpiderOak/project_config.json Current for the ''SpiderOak'' brand])
+*** ''Dictates'': Brand-specific build-environment configuration, including brand manifest values, like project and brand name, and also path and package identifier of brand-specific plugins, if any.
+*** ''Combined with'': <code> brand_elements.json </code> (see above)
+*** ''Processed by'': [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/scripts/BrandPackage.js scripts/BrandPackage.js]
+*** ''Details'': [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#custombrandsproject_configjson_format project_config.json format]
+
+
+* '''Build- and run-time settings'''
+** custom/brands/*/'''customAppStrings.json''' ([https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/Blue/customAppStrings.json Current version for ''Blue'' brand])
+*** ''Dictates'': Brand-specific text strings, where the brand configuration directory's ''customAppStrings.json'' settings override the defaults specified in www/appStrings.json.
+*** ''Supercedes'':  [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/customAppStrings.json www/customAppStrings.json]
+*** ''... which supplements'': [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/appStrings.json www/appStrings.json]
+*** ''Processed by'': [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/src/helpers/customStrings.js src/helpers/customStrings.js]
+*** ''Details'': [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Application_text_substitutions Application text substitutions]
+** ''custom/elements.json'' ([https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/elements.json Current master version])
+*** ''Dictates'': Application settings and the locations of media files that are to be replaced with ones from the selected brand configuration directory.
+*** ''Processed by'': [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/.cordova/hooks/after_prepare/customize.js .cordova/hooks/after_prepare/customize.js]
+*** ''Details'': [https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization/_edit#Application_ContentFile_Substitutions Application content-file substitutions]
+** custom/brands/*/'''custom_config.js''' ([https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/custom/brands/Blue/custom_config.js Current for ''Blue'' brand])
+*** ''Dictates'':  Brand-specific application code
+*** ''Supplements'': [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/www/custom_config.js www/custom_config.js]
+*** ''Processed by'': [https://github.com/SpiderOak/SpiderOakMobileClient/blob/master/.cordova/hooks/after_prepare/customize.js .cordova/hooks/after_prepare/customize.js]
 
 === Build-environment Configuration ===
 
