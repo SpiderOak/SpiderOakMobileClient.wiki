@@ -8,11 +8,11 @@
   - [Change or add app strings](#change-or-add-app-strings)
     - [Change or add app strings in templates](#change-or-add-app-strings-in-templates)
     - [Change or add app strings in code](#change-or-add-app-strings-in-code)
-  - [Change or add app strings](#change-or-add-app-strings-1)
+  - [Add Language](#add-language)
   - [Coordinate with translators](#coordinate-with-translators)
     - [Deliver current versions of strings for translation by translators](#deliver-current-versions-of-strings-for-translation-by-translators)
     - [Receive and incorporate translated strings from trasnlators](#receive-and-incorporate-translated-strings-from-trasnlators)
-- [Implementation Details](#implementation-details)
+- [Implementation Specifics](#implementation-specifics)
   - [JSON source strings](#json-source-strings)
     - [Translation facility: html10n.js](#translation-facility-html10njs)
   - [JSON source string files organization](#json-source-string-files-organization)
@@ -32,7 +32,7 @@
 
   ***
 
-### Change or add app strings ###
+### Add Language ###
 
   ***
 
@@ -44,7 +44,7 @@
 
 #### Receive and incorporate translated strings from trasnlators ####
 
-## Implementation Details ##
+## Implementation Specifics ##
 
 ### JSON source strings ###
 
