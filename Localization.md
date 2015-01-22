@@ -1,3 +1,25 @@
+# SpiderOak Mobile Client App Localization Maintenance #
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Activity-oriented Instructions](#activity-oriented-instructions)
+  - [Change or add app strings](#change-or-add-app-strings)
+    - [Change or add app strings in templates](#change-or-add-app-strings-in-templates)
+    - [Change or add app strings in code](#change-or-add-app-strings-in-code)
+  - [Change or add app strings](#change-or-add-app-strings-1)
+  - [Coordinate with translators](#coordinate-with-translators)
+    - [Deliver current versions of strings for translation by translators](#deliver-current-versions-of-strings-for-translation-by-translators)
+    - [Receive and incorporate translated strings from trasnlators](#receive-and-incorporate-translated-strings-from-trasnlators)
+- [Implementation Details](#implementation-details)
+  - [JSON source strings](#json-source-strings)
+    - [Translation facility: html10n.js](#translation-facility-html10njs)
+  - [JSON source string files organization](#json-source-string-files-organization)
+  - [Source strings externalization for translator coordination: XLIFF](#source-strings-externalization-for-translator-coordination-xliff)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Activity-oriented Instructions ##
 
 ### Change or add app strings ###
