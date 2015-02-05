@@ -9,8 +9,11 @@
 
 - [Activity-oriented Instructions](#activity-oriented-instructions)
   - [Change or add app strings](#change-or-add-app-strings)
-    - [App string example with brand-customized parameter](#app-string-example-with-brand-customized-parameter)
-  - [Add Language](#add-language)
+    - [Elaborate localized string example](#elaborate-localized-string-example)
+  - [Establish a new translation language](#establish-a-new-translation-language)
+    - [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index)
+    - [Add a new, independent or primary translation language](#add-a-new-independent-or-primary-translation-language)
+    - [Add a new translation language which refines an existing one](#add-a-new-translation-language-which-refines-an-existing-one)
   - [Change the way app locality is detected](#change-the-way-app-locality-is-detected)
   - [Coordinate with translators](#coordinate-with-translators)
     - [Instructions for the translators](#instructions-for-the-translators)
@@ -28,7 +31,7 @@
 
 ### Change or add app strings ###
 
-See the example at the bottom of this section for an embodiement of these instructions, or the myriad examples in our existing translations.
+[The example](#elaborate-localized-string-example) at the bottom of this embodies most aspects of these instructions. And see the many examples in the existing translations.
 
 * Apply app string changes or additions to `www/locales/en-US.json`
   * See [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation) for conveying the changes to the translator.
@@ -42,7 +45,7 @@ See the example at the bottom of this section for an embodiement of these instru
   * Have a parameter substitution in the string for the custom string,
   * and pass the custom substitution as the value for the parameter substitution.
 
-#### App string example with brand-customized parameter ####
+#### Elaborate localized string example ####
   * app.js includes (as of this writing) this dialog with a localized string:
 
            spiderOakApp.dialogView.showToast({
@@ -57,9 +60,40 @@ See the example at the bottom of this section for an embodiement of these instru
   * Assuming standardServer == `spideroak.com`, here's the translated result:
     * `Servidor cambiado a spideroak.com`
 
-### Add Language ###
+### Establish a new translation language ###
 
-  ***
+Some language translations differ from others by only a fraction of the strings, so that the translations file needs to only include the strings that depart from the primary. See [Add a new translation language which refines an existing one](#add-a-new-translation-language-which-refines-an-existing-one).
+
+Other translations files must contain the comprehensive set of strings, being either independent or primary for a language code: [Add a new, independent or primary translation language](#add-a-new-independent-or-primary-translation-language)
+
+#### Register a new translation file into the app's master index ####
+
+In either case, the new files will be situated in `www/locales` and:
+
+* entries for the new file need to be included in the master index, `www/i18n.json`. Follow the conventions for the existing entries in the new one you create.
+
+#### Add a new, independent or primary translation language ####
+
+I think the best way to do this will be to ask the translators to return a new XLIFF .xml file for the translation:
+
+* Based on the current XLIFF vesion of the master source, `xliff/en-US.xml`
+  * Be sure to update the XLIFF version of that file the translator gets is current by following the instructions in [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation).
+* Situate the new xliff file in the `xliff/` subdir.
+* Use **xliff-to-json** to produce the new json file from the new xliff file
+* Hook up the new .json file [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index) for instructions hooking the new translation file into the master index.
+
+(A handy command to create a new .json file that is a copy of the master en-US.json but with empty translation target string, from when I was considering that avenue for initiating a new translation:
+
+    cat en-US.json | sed -e 's/^\([^\"].*": "\)[^\"]*",$/\1",/' > xx-YY.json
+
+)
+
+#### Add a new translation language which refines an existing one ####
+
+For example, English in Great Britain - en-GB - versus American English - en-US. One or the other of these translations can serve as the primary for the language - en - with the other falling back to it. (Currently, en-US is the master, but it should be the other way around - en-US is more the exception among en variants and en-GB is more the primary.)
+
+* A translation file which is just a refinement of a primary
+* See [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index) for instructions hooking the new translation file into the master index.
 
 ### Change the way app locality is detected ###
 
