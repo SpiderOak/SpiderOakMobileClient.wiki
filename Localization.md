@@ -1,5 +1,7 @@
 # SpiderOak Mobile Client App Localization Maintenance #
 
+- This is a work-in-progress - the document, as are the translations procedures, themselves.
+
 <!-- doctoc: https://github.com/thlorenz/doctoc,
      Get it: npm install -g doctoc
      Use it: doctoc Localization.md -->
@@ -36,7 +38,7 @@
 * Apply app string changes or additions to `www/locales/en-US.json`
   * See [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation) for conveying the changes to the translator.
   * See [Add Language](#add-language) for adding a new translation language.
-* Use `window.qq()` - or, just `qq()` - as an succinct alias for `html10n.get()`.
+* Use `window.qq()` - or, just `qq()` - as a succinct alias for `html10n.get()`.
 * Use the explicit [JavaScript API](https://github.com/SpiderOak/html10n.js#javascript-api) form, everywhere, for obtaining translated strings
   * (We use the explicit API form in templates, rather than [the tag-attributes method](https://github.com/SpiderOak/html10n.js#example), to avoid complexity interspersing with, and colliding with, dot.js syntax.)
 * Use the entire English text of the source string as keys
@@ -46,7 +48,7 @@
   * and pass the custom substitution as the value for the parameter substitution.
 
 #### Elaborate localized string example ####
-  * app.js includes (as of this writing) this dialog with a localized string:
+  * E.g., app.js includes (as of this writing) this dialog with a localized string:
 
            spiderOakApp.dialogView.showToast({
              title: qq("Server changed to [[standardServer]]",
@@ -54,7 +56,7 @@
              duration: 2000
            });
 
-  * The Spanish translation includes:
+  * E.g., the Spanish translation includes:
     * This source key: "Server changed to [[standardServer]]"
     * This translation: "Servidor cambiado a {{standardServer}}"
   * Assuming standardServer == `spideroak.com`, here's the translated result:
