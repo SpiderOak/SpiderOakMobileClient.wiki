@@ -2,6 +2,25 @@
 
 - This is a work-in-progress - the document, as are the translations procedures, themselves.
 
+Pending Notes:
+
+- Syntax provisions to describe:
+  - Parameter bracketing
+    - Square vs curly:
+      - Bracket Source parameters using "[["/"]]" square brackets
+      - Bracket Source parameters using "{{"/"}}" curly brackets
+    - Accepted parameter characters:
+      - `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` dot.
+      - Spaces are *not* allowed.
+      - ... but the source strings don't need to be the same as the targets
+      - ... so use camel case or accepted punctuation for phrase-like parameters.
+  - Bracket strings that are not intended to be translated.
+    - E.g. `[[Zero-Knowledge]]`
+    - We will only need (null-change) "translations" for them in the fall-through base en-GB
+    - ... *except* in those cases where we want to provide a cue, particularly in languages with different characters sets.
+      - E.g., if/when we do Chinese, we might include this translation for `Zero-Knowledge`:
+        - "Zero-Knowledge": "Zero-Knowledge (零知识)"
+
 <!-- doctoc: https://github.com/thlorenz/doctoc,
      Get it: npm install -g doctoc
      Use it: doctoc Localization.md -->
