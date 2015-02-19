@@ -50,13 +50,38 @@ Pending Notes:
 
 ## Activity-oriented Instructions ##
 
-### Change or add app strings ###
+### Editing app strings ###
+
+Localized strings in our application entail a few distinct elements:
+
+* The literal text in code or templates, including any parameters for variable substitutions
+    * We use the explicit API form, even in templates
+        * `qq()` is our succinct alias for `html10n.get()`
+        * in templates, use `{{= qq(...)}}`
+    * In the text keys (the strings which are passed to `qq()`), enclose words which are to be subject to substitution as parameters, in `[[`/`]]` doubled square brackets.
+        * The target translated strings, where the substitutions actually happen, will have the parameters bracketed using `html10n`'s `{{`/`}}` curly braces.
+        * We don't use curly braces in the key strings in order to avoid collisions with `dot.js` template syntax.
+        * To handle [white-label substitutions](https://github.com/SpiderOak/SpiderOakMobileClient/wiki/White-label-App-Customization#Application_text_substitutions), make the white-label substitution expressions values of `html10n` parameters. For example:
+
+            > qq("About [[SpiderOak]]", {"SpiderOak": s("SpiderOak")})
+
+* The `.json` translations files, used by the app to map app string keys to locality translations
+    * One language per file
+    * Located in `www/locales` subdir
+* The XLIFF `.xml` files, for conveying translations to and from the translators
+    * Located in `xliff` subdir
+    * Derived from JSON versions using `grunt xliff:from_json`
+    * Produce `.json` files from XLIFF using `grunt xliff:to_json`
+        * This will overwrite the JSON versions, so be sure their content is committed or already represented in the XLIFF versions (eg, for a round-trip normalization)
+    * "Round trip normalization": Before committing `.json` changes, do a round trip, from the JSON files to the XLIFF `.xml` files then back to JSON.
+        * This way, you can check in the corresponding XLIFF changes simultaneously
+        * And you also normalize the JSON files to the output produced by the XLIFF-to-JSON process, to avoid spurious whitespace differences from hand-edited lines in the JSON versions.
 
 [The example](#elaborate-localized-string-example) at the bottom of this embodies most aspects of these instructions. And see the many examples in the existing translations.
 
-* Apply app string changes or additions to `www/locales/en-US.json`
-  * See [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation) for conveying the changes to the translator.
-  * See [Add Language](#add-language) for adding a new translation language.
+* Apply app string changes or additions to `www/locales/en-GB.json`
+    * See [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation) for conveying the changes to the translator.
+      * See [Add Language](#add-language) for adding a new translation language.
 * Use `window.qq()` - or, just `qq()` - as a succinct alias for `html10n.get()`.
 * Use the explicit [JavaScript API](https://github.com/SpiderOak/html10n.js#javascript-api) form, everywhere, for obtaining translated strings
   * (We use the explicit API form in templates, rather than [the tag-attributes method](https://github.com/SpiderOak/html10n.js#example), to avoid complexity interspersing with, and colliding with, dot.js syntax.)
@@ -111,9 +136,8 @@ I think the best way to do this will be to ask the translators to return a new X
 
 #### Add a new translation language which refines an existing one ####
 
-For example, English in Great Britain - en-GB - versus American English - en-US. One or the other of these translations can serve as the primary for the language - en - with the other falling back to it. (Currently, en-US is the master, but it should be the other way around - en-US is more the exception among en variants and en-GB is more the primary.)
+For example, American English - `en-US` - is a refinment of Great British English - `en-GB` - so that `en-US.json` contains only those strings that differ from the ones in `en-GB.json`.
 
-* A translation file which is just a refinement of a primary
 * See [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index) for instructions hooking the new translation file into the master index.
 
 ### Change the way app locality is detected ###
