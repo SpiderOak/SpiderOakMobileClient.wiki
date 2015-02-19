@@ -168,7 +168,6 @@ Here's the format of the <code>custom/elements.json</code> configuration file:
 * <code>Purpose</code> - describe the file
 * <code>GetCustomElementsFrom</code> - the path of the brand configuration directory. This can be overridden for a specific brand item by its own <code>GetCustomElementsFrom</code> entry.
 * <code>Items</code> - an array of the customization candidate elements. Each element consiste of:
-** <code>Phase</code> - defaults to <code>build</code>, for standard build configurations, or <code>package</code> for manifest-related actions to take in preparing the package for building.
 ** <code>SourceFileName</code> - the name of the file as it exists in the <code>GetCustomElementsFrom</code> folder and the target folder. ** <code>TargetFileName</code> *optional* - used when the target file name differens from the SourceFileName.
 *** If <code>SourceFileName</code> starts with a "^" caret, then the string is used as a regular expression, with the item action being iterated across files in the source directory with names that the expression matches.
 ** <code>TargetFolder</code> - where in the build tree, relative to the respective platform roots, the target file belongs. <code>TargetFolder</code> is used exclusive to <code>TargetAction</code>.
