@@ -33,9 +33,11 @@
 
 ## Activity-oriented Instructions ##
 
+We use [html10n.js](#translation-facility-html10njs) to implement our app's language localization.
+
 ### Editing app strings ###
 
-In our app, localization entails:
+In our app, localization strings entails:
 * [Wrapping any literal strings the `qq()` function call](#editing---wrapping-literal-strings-in-qq) (`qq()` is our succinct alias for `html10n.get()`),
 * [Maintaining translation mappings](#editing---maintaining-text-translations-in-language-specific-files) from the wrapped text, as keys, to equivalent, translated strings in each of the language files.
 
@@ -43,6 +45,7 @@ In our app, localization entails:
 
 We use the explicit API call everywhere, even in templates, to avoid complications managing contention between html10n's template syntax and the `dotjs` syntax of our templates.
 
+* `qq()` is our succinct alias for `html10n.get()`. (We don't use `_` because we already used that for [underscore.js](http://underscorejs.org/).)
 * The text passed to `qq()` is a literal key used to find the localized version.
 
 Some literal terms are bracketed for programmatic substitutions, within the key and translated text.
