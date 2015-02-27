@@ -12,7 +12,6 @@
 - [Activity-oriented Instructions](#activity-oriented-instructions)
   - [Editing app strings](#editing-app-strings)
     - [Editing - Wrapping literal strings in qq()](#editing---wrapping-literal-strings-in-qq)
-      - [Elaborate localized string example](#elaborate-localized-string-example)
     - [Editing - maintaining text translations in language-specific files](#editing---maintaining-text-translations-in-language-specific-files)
   - [Establish a new translation language](#establish-a-new-translation-language)
     - [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index)
@@ -43,45 +42,61 @@ In our app, localization strings entails:
 
 #### Editing - Wrapping literal strings in qq() ####
 
-We use the explicit API call everywhere, even in templates, to avoid complications managing contention between html10n's template syntax and the `dotjs` syntax of our templates.
+Here's a representative example:
 
-* `qq()` is our succinct alias for `html10n.get()`. (We don't use `_` because we already used that for [underscore.js](http://underscorejs.org/).)
-* The text passed to `qq()` is a literal key used to find the localized version.
+       spiderOakApp.dialogView.showToast({
+         title: qq("Server changed to [[server]]",
+                   {"server": standardServer}),
+         duration: 2000
+       });
 
-Some literal terms are bracketed for programmatic substitutions, within the key and translated text.
+First, some preliminary particulars for this example:
 
-* Bracketing distinguishes special terms for various purposes:
-    * For brand-specific customizations, like "SpiderOak Blue" or a brand name in place of "SpiderOak", pass the brand-substitution value, `s(...)`, as the localization parameter value.
-    * For contextual state, like `server` and `statusCode`, pass the static value as the localization parameter value.
-    * For trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them to signal to translators that they should not be changed. We will include only English resolutions of these translations, so they only the English versions appear in the localized text.
-        * (When we implement drastically different languages, like ideograph-based ones, we could provide language-specific refinements that include both the English versions and a language-specific equivalent, like `Zero-Knowledge (零知识)` for Chinese. This would be easy to implement by including such entries for the terms among that language's translations.)
-* Use `{{` / `}}` curly brace pairs to bracket special terms in the translated text. That's what `html10n.get()`  uses to do the parameter substitutions.
-* Use `[\[` / `]]` square brackets around the corresponding terms in the key text. This bracketing clearly distinguishes the terms while avoiding collisions that curly braces would present with the bracketing used by `dotjs`, our general templating mechanism.
-
-Not all characters are accepted for the special terms!
-
-- Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` dot.
-- Spaces are *not* allowed. The *resulting translations* can include spaces, of course.
-- So use CamelCase or accepted_punctuation for phrase-like special terms, to be similar to keep as similar to the English result as you can without using spaces.
-
-* (The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details.)
-
-##### Elaborate localized string example #####
-This example embodies many aspects of the above instructions. Also see the many examples in the existing translations.
-
-* E.g., app.js includes (as of this writing) this dialog with a localized string:
-
-         spiderOakApp.dialogView.showToast({
-           title: qq("Server changed to [[standardServer]]",
-                     {standardServer: standardServer}),
-           duration: 2000
-         });
-
-* E.g., the Spanish translation for the wrapped text includes:
+* The localized text is within the `qq()` call, and includes a substitution parameter `standardServer`.
+* The object with key "server" maps the name to the value of the variable, named `standardServer`, from the current run-time context.
+* The Spanish translation, e.g., for the wrapped text includes:
   * The source key: "Server changed to [[standardServer]]"
   * The translation: "Servidor cambiado a {{standardServer}}"
-* Assuming standardServer == `spideroak.com`, here's the translated result:
-  * `Servidor cambiado a spideroak.com`
+* Assuming `standardServer` == "spideroak.com" when the expression is evaluated, here's the translated result:
+
+  *Servidor cambiado a spideroak.com*
+
+Now here are the general rules:
+
+* `qq()` is our alias for the `html10n.get()` API call.
+  * We don't use the default alias, `_`, because that's already well used by [underscore.js](http://underscorejs.org/).
+  * We use the explicit API call even in templates, rather than [the tag-attributes method](https://github.com/SpiderOak/html10n.js#example), to avoid complexity of interleaving `doT.js` and `html10n.js` template syntax. So, for instance, here's a characteristic, localized template sample:
+
+            <div class="title">
+              {{= qq("About [[SpiderOak]]", {"SpiderOak": s("SpiderOak")})}}
+            </div>
+
+    Essentially, we do a regular `qq()` call within `doT.js`'s "evalutate this" `{{=` / `}}` brackets.
+      * In this example, we're passing a custom-brand-resolved string, `s("SpiderOak")`, as the value of the `[[SpiderOak]]` substitution parameter.
+      * Notice, too, that special terms within the localized string are distinguished using "[[...]]" square brackets, rather than curlies, which are necessary for doing substitutions in the `html10n.js` *result* strings.
+
+* The text passed to `qq()` is a literal key that is used to find the localized version, in each of the supported languages.
+
+* Special localized-string terms are bracketed for programmatic substitutions, within both the key and the translated text.
+
+    * Bracketing is used to distinguish special terms for various purposes:
+        * For brand-specific customizations, like "SpiderOak Blue" or a brand name in place of "SpiderOak", pass the brand-substitution value, `s(...)`, as the localization parameter value. E.g.: `qq("Learn more about [[SpiderOak]]&raquo;", {SpiderOak: s("SpiderOak")})`
+        * For contextual state, like `server` and `statusCode`, pass the static value as the localization parameter value. E.g.: `qq("Service host changed to [[server]]", {server: newServer})`
+        * For trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them to signal to translators that they should not be changed. We will include only English resolutions of these translations, so they only the English versions appear in the localized text.
+            * (For very different languages, like ideograph-based ones, we could provide language-specific refinements, eg includign both the English versions and a language-specific equivalent, like `Zero-Knowledge (零知识)` for Chinese.)
+* The characters used to bracket key strings terms are different than those used in the resulting localized strings, though the special terms are the same in the key and the localized text.
+    * Use "{{...}}" curly brace pairs to bracket special terms *in the translated text*. That's where `html10n.get()` needs them, to actually do the parameter substitutions.
+    * Use "[[...]]" square brackets around the corresponding terms in the key text. This bracketing clearly distinguishes the terms while avoiding collisions that curly braces would present with the bracketing used by `doT.js`, our primary templating mechanism.
+    * Hence, in code and in the localization files, all the translation *key* strings use "[[...]]" square brackets to distinguish special terms, while the localized results, and only those, use "{{...}}" curly brace pairs.
+
+* Only some characters can be used for bracketed terms!
+
+    - Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
+      - In particular, special terms cannot contain any whitespace.
+    - Use CamelCase or accepted_punctuation for phrase-like special terms.
+
+The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details on the translation mechanism.
+
 
 #### Editing - maintaining text translations in language-specific files ####
 
@@ -97,19 +112,10 @@ This example embodies many aspects of the above instructions. Also see the many 
         * This way, you can check in the corresponding XLIFF changes simultaneously
         * And you also normalize the JSON files to the output produced by the XLIFF-to-JSON process, to avoid spurious whitespace differences from hand-edited lines in the JSON versions.
 
-
-
 * Apply app string changes or additions to `www/locales/en-GB.json`
     * See [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation) for conveying the changes to the translator.
-      * See [Add Language](#add-language) for adding a new translation language.
-* Use `window.qq()` - or, just `qq()` - as a succinct alias for `html10n.get()`.
-* Use the explicit [JavaScript API](https://github.com/SpiderOak/html10n.js#javascript-api) form, everywhere, for obtaining translated strings
-  * (We use the explicit API form in templates, rather than [the tag-attributes method](https://github.com/SpiderOak/html10n.js#example), to avoid complexity interspersing with, and colliding with, dot.js syntax.)
-* Use the entire English text of the source string as keys
-  * And where there will be curly "{{...}}" parameter substitution brackets in the translation strings, use "\[\[...\]\]" square brackets in the source. (This also is necessary to avoid dot.js syntax collisions.)
-* For White-label custom string substitutions:
-  * Have a parameter substitution in the string for the custom string,
-  * and pass the custom substitution as the value for the parameter substitution.
+    * See [Add Language](#add-language) for adding a new translation language.
+* The translators will track changes in the `en-GB` version (conveyed to them via 
 
 ### Establish a new translation language ###
 
@@ -130,7 +136,7 @@ Ask the translators to return a new XLIFF .xml file for the translation:
 * Based on the current XLIFF vesion of the master source, `xliff/en-GB.xml`
   * Be sure to update the XLIFF version of that file the translator gets is current by following the instructions in [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation).
 * Situate the new xliff file in the `xliff/` subdir.
-* Use **xliff-to-json** to produce the new json file from the new xliff file
+* Use `grunt xliff:to-json` to produce the new json file from the new xliff file
 * Hook up the new .json file [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index) for instructions hooking the new translation file into the master index.
 
 (A handy command to create a new .json file that is a copy of the master en-GB.json but with empty translation target string, from when I was considering that avenue for initiating a new translation:
@@ -186,7 +192,7 @@ See the code described in [Translation facility: html10n.js](#translation-facili
   - Aliases `html10n.get()` to `window.qq()`, which is what we use in code.
     - We only use explicit call form, `.qq()`
       - Not using html10n tag attributes inclusion form in templates
-      - to avoid templating collisions with dot.js
+      - to avoid templating collisions with doT.js
 
 - change language on-the-fly: use browser developer console to change language:
   - while app is running: `html10n.localize("es")`
@@ -201,7 +207,7 @@ See the code described in [Translation facility: html10n.js](#translation-facili
 - Master file: `www/i18n.json`
   - Index that identifies mappings from various 
 JSON source string nuances:
-- dot.js requires that "/" forward slash is escaped with "\" backslash in templates,
+- doT.js requires that "/" forward slash is escaped with "\" backslash in templates,
   - but those "\" backslashes aren't seen in the JSON externalizations
   - and so aren't needed at all in the source string files.
   - good thing, because e.g. xliff conversions necessarily drop them,
@@ -213,5 +219,5 @@ JSON source string nuances:
 - Grunt commands to convert JSON to and from XLIFF, XLIFF files to `xliff/`
   - See `xliff/README.md` for instructions
   - including foilbles
-    - 'languages' doesn't work as far as I can tell
-    - but that's better for us.
+    - The 'languages' target doesn't work, as far as I can tell.
+    - But in so far as we're concerned, that's just as well.
