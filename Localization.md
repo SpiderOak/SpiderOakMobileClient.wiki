@@ -12,6 +12,9 @@
 - [Activity-oriented Instructions](#activity-oriented-instructions)
   - [Editing app strings](#editing-app-strings)
     - [Editing - Wrapping literal strings in qq()](#editing---wrapping-literal-strings-in-qq)
+      - [Example: Localized strings in code](#example-localized-strings-in-code)
+      - [Example: Localized strings in templates](#example-localized-strings-in-templates)
+      - [Editing - Wrapping literal strings in qq() - Details](#editing---wrapping-literal-strings-in-qq---details)
     - [Editing - maintaining text translations in language-specific files](#editing---maintaining-text-translations-in-language-specific-files)
   - [Establish a new translation language](#establish-a-new-translation-language)
     - [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index)
@@ -42,6 +45,8 @@ In our app, localization strings entails:
 
 #### Editing - Wrapping literal strings in qq() ####
 
+##### Example: Localized strings in code #####
+
 For the impatient, here's a representative example:
 
        spiderOakApp.dialogView.showToast({
@@ -61,6 +66,8 @@ with an overview of how it works:
 
   *Servidor cambiado a spideroak.com*
 
+##### Example: Localized strings in templates #####
+
 Here's an example of localized text in our templates:
 
           <div class="title">
@@ -75,7 +82,7 @@ Here's an example of localized text in our templates:
 
 That's the essentials for formatting localized strings.
 
-------------
+##### Editing - Wrapping literal strings in qq() - Details #####
 
 Here are the details, in their full glory.
 
