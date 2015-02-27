@@ -92,21 +92,22 @@ Here are the details, in their full glory.
 
 * Special localized-string terms are bracketed for programmatic substitutions, within both the key and the translated text.
 
+    * Our translator understand that terms within brackets are not to be translated by them - they are left unchanged within the translated phrases that they provide.
+    * Our localization software provides the means to resolve those bracketed strings to values that we arrange, in a couple of ways.
     * Bracketing is used to distinguish special terms for various purposes:
         * For brand-specific customizations, like "SpiderOak Blue" or a brand name in place of "SpiderOak", pass the brand-substitution value, `s(...)`, as the localization parameter value. E.g.: `qq("Learn more about [[SpiderOak]]&raquo;", {SpiderOak: s("SpiderOak")})`
         * For contextual state, like `server` and `statusCode`, pass the static value as the localization parameter value. E.g.: `qq("Service host changed to [[server]]", {server: newServer})`
         * For trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them to signal to translators that they should not be changed. We will include only English resolutions of these translations, so they only the English versions appear in the localized text.
-            * (For very different languages, like ideograph-based ones, we could provide language-specific refinements, eg includign both the English versions and a language-specific equivalent, like `Zero-Knowledge (零知识)` for Chinese.)
-* The characters used to bracket key strings terms are different than those used in the resulting localized strings, though the special terms are the same in the key and the localized text.
-    * Use "{{...}}" curly brace pairs to bracket special terms *in the translated text*. That's where `html10n.get()` needs them, to actually do the parameter substitutions.
+            * (For very different languages, like ideograph-based ones, we could provide language-specific refinements, eg so they translate to a phrase that includes both the English version and a language-specific equivalent - like, for Chinese, `Zero-Knowledge (零知识)`.)
+* Only some characters are allowed for bracketed terms!
+
+    * Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
+      * In particular, special terms cannot contain any whitespace.
+    * Use CamelCase or accepted_punctuation for phrase-like special terms.
+* The characters used to bracket key string terms are different than those used in the resulting localized strings. However, the special terms, themselves, are the same in the key and the localized text.
     * Use "[[...]]" square brackets around the corresponding terms in the key text. This bracketing clearly distinguishes the terms while avoiding collisions that curly braces would present with the bracketing used by `doT.js`, our primary templating mechanism.
+    * Use "{{...}}" curly brace pairs to bracket special terms *in the translated text*. That's where `html10n.get()` needs them, to actually do the parameter substitutions.
     * Hence, in code and in the localization files, all the translation *key* strings use "[[...]]" square brackets to distinguish special terms, while the localized results, and only those, use "{{...}}" curly brace pairs.
-
-* Only some characters can be used for bracketed terms!
-
-    - Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
-      - In particular, special terms cannot contain any whitespace.
-    - Use CamelCase or accepted_punctuation for phrase-like special terms.
 
 The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details on the translation mechanism.
 
