@@ -45,52 +45,62 @@ In our app, localizing strings entails:
     * After which we [Coordinate with translators](#coordinate-with-translators) to get corresponding updates to our translations
 * When new languages are added or existing mappings changes, [Maintaining translation mappings](#editing---maintaining-text-translations-in-language-specific-files) from the wrapped text, as keys, to equivalent, translated strings in each of the language files.
 
-#### Editing - Wrapping literal strings in qq() ####
+#### Editing app literal strings ####
 
-##### Example: Localized strings in code #####
+##### Editing app literal strings - Examples #####
 
-For the impatient, here's a representative example:
+For the impatient, here are a few examples:
 
-       spiderOakApp.dialogView.showToast({
-         title: qq("Server changed to [[server]]",
-                   {"server": standardServer}),
-         duration: 2000
-       });
+<table>
+<tr>
+<th> Localized string in code </th>
+<th> Localized string in templates </th>
+</tr>
+<tr>
+<td>
+<pre>
+qq("Server changed to [[server]]",
+   {"server": standardServer});
+</pre>
+</td>
+<td>
+<pre>
+&lt;div class="title">
+  {{= qq("About [[SpiderOak]]",
+         {"SpiderOak": s("SpiderOak")})
+  }}
+&lt;/div>
+</pre>
+</td>
+</tr>
+<tr>
+<td>
+Spanish rendering: <blockquote> Servidor cambiado a spideroak.com </blockquote>
+</td>
+<td>
+Spanish rendering: <blockquote> Acerca de SpiderOak Blue </blockquote>
+</td>
+</tr>
+<tr>
+<td>
+<li> Based on the Spanish translation language file mapping the key <code>"Server changed to [[server]]"</code> to <code>"Servidor cambiado a {{server}}"</code>
+<li> and <code>standardServer</code> having the run-time value <code>"spideroak.com"</code> when the expression is evaluated
+</td>
+<td>
+<li> We do an explicit API <code>qq()</code> call (rather than library package's tag-attributes method) within <code>doT.js</code>'s "evaluate this" <code>{{=</code> / <code>}}</code> brackets.
+<li> The custom-brand-resolved string, <code>s("SpiderOak")</code>, happens to resolve in the build to <code>"SpiderOak Blue"</code>, and is included by being passed for the value of the <code>{{SpiderOak}}</code> substitution parameter.
+</td>
+</tr>
+</table>
 
-with an overview of how it works:
+See the following section for full details.
 
-* The text is within the `qq()` call is used to retrieve the locality-specific version of the string, and then the indicated substitution is done for the parameter, `server`.
-* The object with key "server" maps the name to the value of the variable, named `standardServer`, from the current run-time context.
-* The Spanish translation, e.g., for the wrapped text includes:
-  * The source key: "Server changed to [[server]]"
-  * The translation: "Servidor cambiado a {{server}}"
-* Assuming `standardServer` == "spideroak.com" when the expression is evaluated, here's the translated result:
-
-  *Servidor cambiado a spideroak.com*
-
-##### Example: Localized strings in templates #####
-
-Here's an example of localized text in our templates:
-
-          <div class="title">
-            {{= qq("About [[SpiderOak]]", {"SpiderOak": s("SpiderOak")})}}
-          </div>
-
-* We use the explicit API call even in templates, rather than [the tag-attributes method](https://github.com/SpiderOak/html10n.js#example), to avoid the mess of interleaving `doT.js` and `html10n.js` template syntax.
-
-  Basically, we just do a regular `qq()` call within `doT.js`'s "evalutate this" `{{=` / `}}` brackets.
-* In this example, we're passing a custom-brand-resolved string, `s("SpiderOak")`, as the value of the `[[SpiderOak]]` substitution parameter.
-* Notice, too, that special terms within the localized string are distinguished using "[[...]]" square brackets. The square brackets are also to avoid collisions with `doT.js` use of curlies. Curlies are used in the language-specific result strings, on the other hand, so `html10n.js`can actually do the parameter substitution.
-
-That's the essentials for formatting localized strings.
-
-##### Editing - Wrapping literal strings in qq() - Details #####
-
-Here are the details, in their full glory.
+##### Editing app literal strings - Details #####
 
 * `qq()` is our alias for the `html10n.get()` API call.
   * We don't use the default alias, `_`, because that's already well used by [underscore.js](http://underscorejs.org/).
-* The text passed to `qq()` is a literal key that is used to find the localized version, in each of the supported languages.
+  * We use the explicit API call, even in templates, to avoid the mess of interleaving `doT.js` and `html10n.js` template syntax.
+* The text passed to `qq()` is a literal key that is used to find the localized version in each of the supported languages.
 
 * Special localized-string terms are bracketed for programmatic substitutions, within both the key and the translated text.
 
