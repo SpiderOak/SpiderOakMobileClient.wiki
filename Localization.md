@@ -26,10 +26,10 @@
     - [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation)
     - [Receive and incorporate translated strings from trasnlators](#receive-and-incorporate-translated-strings-from-trasnlators)
 - [Implementation Specifics](#implementation-specifics)
-  - [JSON source strings](#json-source-strings)
-    - [Translation facility: html10n.js](#translation-facility-html10njs)
-  - [JSON source string files organization](#json-source-string-files-organization)
-  - [Source strings externalization for translator coordination: XLIFF](#source-strings-externalization-for-translator-coordination-xliff)
+  - [Translation facility: html10n.js](#translation-facility-html10njs)
+  - [Translation Files](#translation-files)
+    - [Organization of JSON source files](#organization-of-json-source-files)
+  - [XLIFF externalization for translator coordination](#xliff-externalization-for-translator-coordination)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -39,9 +39,11 @@ We use [html10n.js](#translation-facility-html10njs) to implement our app's lang
 
 ### Editing app strings ###
 
-In our app, localization strings entails:
+In our app, localizing strings entails:
 * [Wrapping any literal strings the `qq()` function call](#editing---wrapping-literal-strings-in-qq) (`qq()` is our succinct alias for `html10n.get()`),
-* [Maintaining translation mappings](#editing---maintaining-text-translations-in-language-specific-files) from the wrapped text, as keys, to equivalent, translated strings in each of the language files.
+* [Adding or adjusting translation entries for our primary language(s)](#editing---maintaining-text-translations-in-language-specific-files)
+    * After which we [Coordinate with translators](#coordinate-with-translators) to get corresponding updates to our translations
+* When new languages are added or existing mappings changes, [Maintaining translation mappings](#editing---maintaining-text-translations-in-language-specific-files) from the wrapped text, as keys, to equivalent, translated strings in each of the language files.
 
 #### Editing - Wrapping literal strings in qq() ####
 
@@ -92,31 +94,39 @@ Here are the details, in their full glory.
 
 * Special localized-string terms are bracketed for programmatic substitutions, within both the key and the translated text.
 
-    * Our translator understand that terms within brackets are not to be translated by them - they are left unchanged within the translated phrases that they provide.
+    * Our translators understand that terms within brackets are not to be translated by them - they are left unchanged within the translated phrases that they provide.
     * Our localization software provides the means to resolve those bracketed strings to values that we arrange, in a couple of ways.
     * Bracketing is used to distinguish special terms for various purposes:
         * For brand-specific customizations, like "SpiderOak Blue" or a brand name in place of "SpiderOak", pass the brand-substitution value, `s(...)`, as the localization parameter value. E.g.: `qq("Learn more about [[SpiderOak]]&raquo;", {SpiderOak: s("SpiderOak")})`
         * For contextual state, like `server` and `statusCode`, pass the static value as the localization parameter value. E.g.: `qq("Service host changed to [[server]]", {server: newServer})`
         * For trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them to signal to translators that they should not be changed. We will include only English resolutions of these translations, so they only the English versions appear in the localized text.
+            * We gather entries for all non-translated strings in a particular JSON translation file - see [Organization of JSON source files](#organization-of-json-source-files)
             * (For very different languages, like ideograph-based ones, we could provide language-specific refinements, eg so they translate to a phrase that includes both the English version and a language-specific equivalent - like, for Chinese, `Zero-Knowledge (零知识)`.)
-* Only some characters are allowed for bracketed terms!
 
+* Only some characters are allowed for bracketed terms!
     * Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
       * In particular, special terms cannot contain any whitespace.
     * Use CamelCase or accepted_punctuation for phrase-like special terms.
 * The characters used to bracket key string terms are different than those used in the resulting localized strings. However, the special terms, themselves, are the same in the key and the localized text.
-    * Use "[[...]]" square brackets around the corresponding terms in the key text. This bracketing clearly distinguishes the terms while avoiding collisions that curly braces would present with the bracketing used by `doT.js`, our primary templating mechanism.
+    * Use "[[...]]" square brackets around the corresponding terms in the key text. This bracketing clearly distinguishes the terms while avoiding collisions that curly braces would present with the bracketing used by `doT.js`, our primary templating machinery.
     * Use "{{...}}" curly brace pairs to bracket special terms *in the translated text*. That's where `html10n.get()` needs them, to actually do the parameter substitutions.
     * Hence, in code and in the localization files, all the translation *key* strings use "[[...]]" square brackets to distinguish special terms, while the localized results, and only those, use "{{...}}" curly brace pairs.
 
-The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details on the translation mechanism.
+The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details on our translation machinery.
 
 
 #### Editing - maintaining text translations in language-specific files ####
 
-* The `.json` translations files, used by the app to map app string keys to locality translations
+Overview: Our edits are generally in `www/locales/en-GB.json`, `www/locales/en-US.json`, and `www/nontranslate.json`.
+
+* Strings that should *not* be translated go in `www/nontranslate.json`
+    * Explained in the non-translated strings topic of the [Organization of JSON source files](#organization-of-json-source-files) section
+* The `.json` languages files, used by the app to map app string keys to locality translations
     * One language per file
     * Located in `www/locales` subdir
+    * In general we edit only the `en-GB.json` and `en-US.json` files. The other languages files are derived from XLIFF files by which the translators convey their translations.
+        * (We occasionally apply corrections directly to the translations.)
+
 * The XLIFF `.xml` files, for conveying translations to and from the translators
     * Located in `xliff` subdir
     * Derived from JSON versions using `grunt xliff:from_json`
@@ -189,9 +199,7 @@ See the code described in [Translation facility: html10n.js](#translation-facili
 
 ## Implementation Specifics ##
 
-### JSON source strings ###
-
-#### Translation facility: html10n.js ####
+### Translation facility: html10n.js ###
 
 - [html10n.js](https://github.com/SpiderOak/html10n.js)
 
@@ -209,29 +217,65 @@ See the code described in [Translation facility: html10n.js](#translation-facili
       - to avoid templating collisions with doT.js
 
 - change language on-the-fly: use browser developer console to change language:
-  - while app is running: `html10n.localize("es")`
+  - while app is running: `html10n.localize(["es", "en"])`
   - some things, like login page, will re-render immediately
   - some will require leaving the page and returning
   - some will re-render only after logging out or hitting the menu-sheet "log-in", including:
     - the menu sheet
     - the preliminary page
 
-### JSON source string files organization ###
+### Translation Files ####
+
+* We edit [JSON source files](#organization-of-json-source-strings-files)
+    * The JSON sources are what `html10n.js` uses to produce translations
+    * Some of the JSON sources are used to derive [XLIFF externalizations which we use to coordinate with translators](#xliff-externalization-for-translator-coordination)
+
+#### Organization of JSON source files ####
 
 - Master file: `www/i18n.json`
-  - Index that identifies mappings from various 
+    - Index that identifies mappings from language codes to actual files.
+    - In addition to the basic mappings, we use those mappings to identify the primary translation for a language code that has varying country-qualified codes.
+        - For example, `en-GB` is the preferred code for `en`.
+        - This means that we don't have to provide individual aliases for, e.g., the many commonwealth English variants, like `en-AU`, `en-CA`, ..., since `en` is implicitly included, after the country-qualified code, automatically.
+        - And non-commonwealth English variants - `en-US` - needs to only contain the strings that are different from those in the `en-GB` collection. Those that are the same will be gotten from the `en` entry that is implicitly included, automatically, after the `en-US` entry.
+
+- Non-translated strings file: `www/nontranslate.json`
+    - Any strings which are not supposed to have non-English translations
+        - E.g. `Zero-Knowledge` and `ShareRoom`
+    - This file consists of entries for these strings, with the translation being identical to the string itself.
+    - This file is not included among those from which the translator's XLIFF files are derived.
+    - The file is included as the last item on the `html10n.localize()` array, so that bracketed references to the non-translated strings are resolved from it.
+    - Hence we don't have to warn the translators not to make exceptions for the non-translated strings - the only instances they see of the strings are bracketed, and they're generally not supposed to translate bracketed strings.
+
+- Language files, in `www/locales/*.json`
+    - **FILL THIS IN**
+
 JSON source string nuances:
 - doT.js requires that "/" forward slash is escaped with "\" backslash in templates,
   - but those "\" backslashes aren't seen in the JSON externalizations
-  - and so aren't needed at all in the source string files.
+  - and so aren't needed at all in the source files.
   - good thing, because e.g. xliff conversions necessarily drop them,
   - which would lead to round-trip discrepancies if they're included in the JSON versions.
 
-### Source strings externalization for translator coordination: XLIFF ###
+### XLIFF externalization for translator coordination ###
 
 - Using [grunt-xliff](https://github.com/alex-seville/grunt-xliff).
 - Grunt commands to convert JSON to and from XLIFF, XLIFF files to `xliff/`
-  - See `xliff/README.md` for instructions
-  - including foilbles
+  - See `xliff/README.md` for basic usage instructions
+  - including foilbles:
     - The 'languages' target doesn't work, as far as I can tell.
-    - But in so far as we're concerned, that's just as well.
+    - But that's just as well, for our concerns.
+* To produce XLIFF files for translators:
+    * `grunt xliff:from_json`
+    * Derive `xliff/*.xml`, one for each .json in `www/locales/*.json`
+    * BEWARE that this will *overwrite* the corresponding .xml files in `xliff` - be sure you've incorporated the translators last batch of changes before doing this.
+    * Any time you derive the XLIFF files from the JSON ones:
+        * Before checking in the JSON changes, do the reverse conversion, from XLIFF to JSON (see the next superior outline topic), in order to normalize the JSON sources to the layout produced by the XLIFF conversion. This will reduce superfluous change records.
+        * Check-in the changes to the XLIFF files, preferably along with checking in the corresponding JSON changes, to keep their histories in sync.
+* To incorporate changes in XLIFF files received from translators:
+    * `grunt xliff:from_json`
+    * Derive `www/locales/*.json`, one for each `xliff/*.xml`
+    * BEWARE that this will *overwrite* the corresponding .json files in `www/locales/*.json`
+        * This means you really want to "round-trip" (see above) and check in any JSON source changes made locally *before* starting to incorporate changes from translators
+        * ... so that we have clear audit-trail for internally originated and externally received changes
+        * ... and can thereby clearly reconcile collisions, when necessary.
