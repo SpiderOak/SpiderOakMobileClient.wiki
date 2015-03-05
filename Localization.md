@@ -17,9 +17,7 @@
     - [Editing - maintaining text translations in language-specific files](#editing---maintaining-text-translations-in-language-specific-files)
   - [Establish a new translation language](#establish-a-new-translation-language)
     - [Register a new translation file in the app's master index](#register-a-new-translation-file-in-the-apps-master-index)
-    - [Add a new, independent or primary translation language](#add-a-new-independent-or-primary-translation-language)
-    - [Add a new translation language which refines an existing one](#add-a-new-translation-language-which-refines-an-existing-one)
-  - [Change the way app locality is detected](#change-the-way-app-locality-is-detected)
+  - [Revise how app locality is detected](#revise-how-app-locality-is-detected)
   - [Coordinate with translators](#coordinate-with-translators)
     - [Instructions for the translators](#instructions-for-the-translators)
     - [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation)
@@ -94,38 +92,48 @@ Spanish rendering: <blockquote> Acerca de SpiderOak Blue </blockquote>
 </tr>
 </table>
 
-See the following section for full details.
-
 ##### Editing app literal strings - Details #####
 
 * `qq()` is our alias for the `html10n.get()` API call.
-  * We don't use the default alias, `_`, to leave it for [underscore.js](http://underscorejs.org/).
-  * We use the explicit API call even in templates to avoid the mess of interleaving `doT.js` and `html10n.js` template syntax.
-* The text passed to `qq()` is a literal key that is used to find the localized version in each of the supported languages.
+    * Not `_` - that's already for [underscore.js](http://underscorejs.org/).
+    * We use the explicit API call even in templates to avoid the mess of interleaving `doT.js` and `html10n.js` template syntax.
+* `qq()`'s first argument is the string to be localized.
+    * It's a key which maps to the localized translation of the string.
+    * 
+* `qq()`'s key string can include <code>[[</code>...<code>]]</code> bracketed terms.
+    * The bracketed terms are targets for programmatic substitutions, satisfied either by:
+        * a mapping passed as the second argument to `qq`
+        * or by recursive translation of the special term, itself.
+    * Translators do not translate the terms within brackets.
+        * But they change the brackets to `{{...}}` curly braces instead of squares.
+        * The translated-string curly braces are what `html10n.js` actually uses to do substitions for the special terms.
+    * Hence, in code and in the localization files, all the translation *key* strings use <code>[[...]]</code> square brackets to distinguish special terms, while the localized target strings, and only those, use <code>{{...}}</code> curly brace pairs.
+    * Only a few special characters are allowed in bracketed terms!
+        * Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
+        * In particular, special terms cannot contain any whitespace.
+    * The bracketed terms are for a few distinct purposes:
+        * For contextual state, like `server` and `statusCode`, pass the value as the localization parameter value.
+            * E.g.: `qq("Service host changed to [[server]]", {"server": newServer})`
+        * For brand-specific customizations, like the app title being "SpiderOak Blue" in Blue builds, or a brand name in place of "SpiderOak": pass the brand-substitution value, `s(...)`, as the parameter value.
+            * E.g.: `qq("Learn more about [[SpiderOak]]&raquo;", {SpiderOak: s("SpiderOak")})`
+        * For trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them to signal to translators that they should not be changed.
+            * English-to-English entries for these non-translated strings are collected in a special JSON localization file. This file is not passed to the translators, keeping these localizations English-only.
+            * See [Organization of JSON source files](#organization-of-json-source-files) for more details.
+            * (For very different languages, like ideograph-based ones, we could provide more natively recognizable, language-specific refinements.
+                * E.g. so they translate to a phrase that includes both the English version and a language-specific equivalent - like, for Chinese, `Zero-Knowledge (零知识)`.)
 
-* Special localized-string terms are bracketed for programmatic substitutions, using different bracket characters within the translation key and the translated target text.
-
-    * Terms within brackets are not to be translated. The translators understand that the bracketed strings are to be included unchanged - with their brackets - the the translated strings.
-    * Our localization software provides the means to resolve those bracketed strings to values that we arrange, in a couple of ways - bracketing is used to distinguish special terms for various purposes:
-        * For brand-specific customizations, like the app title being "SpiderOak Blue" in Blue builds, or a brand name in place of "SpiderOak": pass the brand-substitution value, `s(...)`, as the localization parameter value. E.g.: `qq("Learn more about [[SpiderOak]]&raquo;", {SpiderOak: s("SpiderOak")})`
-        * For contextual state, like `server` and `statusCode`, pass the static value as the localization parameter value. E.g.: `qq("Service host changed to [[server]]", {server: newServer})`
-        * For trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them to signal to translators that they should not be changed. We will include only English resolutions of these translations, so only the English versions appear in the localized text.
-            * We gather entries for all non-translated strings in a particular JSON translation file, which is not passed to the translators - see [Organization of JSON source files](#organization-of-json-source-files)
-            * (For very different languages, like ideograph-based ones, we could provide language-specific refinements, e.g. so they translate to a phrase that includes both the English version and a language-specific equivalent, so it is more natively recognizable - like, for Chinese, `Zero-Knowledge (零知识)`.)
-
-* Most special characters are not allowed for bracketed terms!
-    * Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
-    * In particular, special terms cannot contain any whitespace.
-    * Use CamelCase or accepted_punctuation for phrase-like special terms.
-* The characters used to bracket key string terms are different than those used in the translation target strings. However, the special terms, themselves, are the same in the key and the localized text.
-    * Use <code>[[...]]</code> square brackets around the corresponding terms in the key text. This bracketing clearly distinguishes the terms while avoiding collisions that curly braces would present with the bracketing used by `doT.js`, our primary templating machinery.
-    * Use <code>{{...}}</code> curly brace pairs to bracket special terms *in the translated text*. That's where `html10n.get()` needs them, to actually do the parameter substitutions.
-    * Hence, in code and in the localization files, all the translation *key* strings use <code>[[...]]</code> square brackets to distinguish special terms, while the localized results, and only those, use <code>[[...]]</code> curly brace pairs.
 
 The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details on our translation machinery.
 
-
 #### Editing - maintaining text translations in language-specific files ####
+
+XXX:
+    * The basic task is actually simple - edit the `en-GB` (and maybe `en-US`) JSON files, and get revisions from translators.
+    * I should also include hints about:
+        * editing the JSON
+        * recognizing and debugging JSON file load errors
+        * normalizing the files with an xliff round-trip
+    * most of the rest, below, should go into a implementation-details section.
 
 Overview: Our edits are generally in `www/locales/en-GB.json`, `www/locales/en-US.json`, and `www/nontranslate.json`.
 
@@ -157,26 +165,23 @@ Overview: Our edits are generally in `www/locales/en-GB.json`, `www/locales/en-U
 
 ### Establish a new translation language ###
 
-We can get a 
+Mostly, we just ask the translators to provide a new language, based on our English master (`en-GB`). Case #2 describes an existing exception, which can serve as a model if we eventually implement others.
 
-We have yet to fully resolve how best to arrange our coordination with the translators when dealing with languages that represent small variations from other languages. We have established our practices for dealing with languages that constitute wholly new additions, and for dealing with English variations, so I'll detail those provisions so we can best adapt their techniques to the new situation, as it clarifies.
-
-1. When adding a completely new language, we:
-    * Determine the proper code for the language
+1. When adding a new, completely distinct language, we:
+    * Determine the proper code for the language. (Use the unqualified code, if you can. Reasons to use a country-qualified code may be best handled by case #2.)
     * Ask the translator to send a new XLIFF file for the language code
-    * [Add an entry to the master index](#register-a-new-translation-file-in-the-apps-master-index) for the derived JSON file that will be produced by `grunt xliff:to_json`.
-2. 
-
-        * We use an unqualified language code unless the language is a variation on another language we already have.
-        * In the latter case, we need to decide whether one or the other languages is going to act as a primary, and add the secondary as an explicitly qualified variant.
-        * For example, we might have `es` and `es-MX` as a secondary variant.
-
-In all of the cases, we need to ensure that the added language is [accounted for in the master index of translations]
-
-To add languages which 
-Some language translations differ from others by only a fraction of the strings, so that the translations file needs to only include the strings that depart from the primary. See [Add a new translation language which refines an existing one](#add-a-new-translation-language-which-refines-an-existing-one).
-
-Other translations files must contain the comprehensive set of strings, being either independent or primary for a language code: [Add a new, independent or primary translation language](#add-a-new-independent-or-primary-translation-language)
+    * [Register the derived JSON file in the master index](#register-a-new-translation-file-in-the-apps-master-index)
+    * (Ensure that local changes to the translation files are committed or otherwise preserved.)
+    * Include the new XLIFF `.xml` file in the `xliff` subdir
+    * Run `grunt xliff:to_json` to produce the derived JSON file.
+        * Also run `grunt xliff:from_json` before committing changes, to normalize the XLIFF version.
+    * Confirm then commit the changes.
+2. Sometimes, the new language is just a minor variant on an existing one, with only a few strings that need to be maintained separately. This is so for the `en-US` variant of the Commonwealth English base, `en-GB`.
+    * Decide which variant is going to serve as the primary
+        * [Register](#register-a-new-translation-file-into-the-apps-master-index) that variant in `www/i18n.json` under the unqualified code
+        * [Register](#register-a-new-translation-file-into-the-apps-master-index) the secondary under its explicitly qualified code.
+    * For example, we might register `www/locales/es-ES` => `es` and `www/locales/es-MX` => `es-MX`.
+    * Include in the secondary language's JSON file only those strings which are different than those in the primary.
 
 #### Register a new translation file in the app's master index ####
 
@@ -184,29 +189,7 @@ In either case, the new files will be situated in `www/locales` and:
 
 * entries for the new file need to be included in the master index, `www/i18n.json`. Follow the conventions for the existing entries in the new one you create.
 
-#### Add a new, independent or primary translation language ####
-
-Ask the translators to return a new XLIFF .xml file for the translation:
-
-* Based on the current XLIFF vesion of the master source, `xliff/en-GB.xml`
-  * Be sure to update the XLIFF version of that file the translator gets is current by following the instructions in [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation).
-* Situate the new xliff file in the `xliff/` subdir.
-* Use `grunt xliff:to-json` to produce the new json file from the new xliff file
-* Hook up the new .json file [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index) for instructions hooking the new translation file into the master index.
-
-(A handy command to create a new .json file that is a copy of the master en-GB.json but with empty translation target string, from when I was considering that avenue for initiating a new translation:
-
-    cat en-GB.json | sed -e 's/^\([^\"].*": "\)[^\"]*",$/\1",/' > xx-YY.json
-
-)
-
-#### Add a new translation language which refines an existing one ####
-
-For example, American English - `en-US` - is a refinment of Great British English - `en-GB` - so that `en-US.json` contains only those strings that differ from the ones in `en-GB.json`. If the local language is `en-US`, that value will be included by virtue of `navigator.language`, and `en` will also be (see `src/helpers/localizer.js`). `en` is mapped to `en-GB.json` by `www/i18n.json`.
-
-* See [Register a new translation file into the app's master index](#register-a-new-translation-file-into-the-apps-master-index) for hooking up a new translation file.
-
-### Change the way app locality is detected ###
+### Revise how app locality is detected ###
 
 See the code described in [Translation facility: html10n.js](#translation-facility-html10njs).
 
