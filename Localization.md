@@ -11,9 +11,9 @@
 
 - [Activity-oriented Instructions](#activity-oriented-instructions)
   - [Editing app strings](#editing-app-strings)
-    - [Editing app literal strings](#editing-app-literal-strings)
-      - [Editing app literal strings - Examples](#editing-app-literal-strings---examples)
-      - [Editing app literal strings - Details](#editing-app-literal-strings---details)
+    - [Editing app literals](#editing-app-literals)
+      - [Editing app literals - Examples](#editing-app-literals---examples)
+      - [Editing app literals - Details](#editing-app-literals---details)
     - [Editing - maintaining text translations in locale-specific files](#editing---maintaining-text-translations-in-locale-specific-files)
   - [Establish a new translation locale](#establish-a-new-translation-locale)
     - [Register a new translation file in the app's master index](#register-a-new-translation-file-in-the-apps-master-index)
@@ -27,7 +27,7 @@
     - [html10n.js hookup](#html10njs-hookup)
     - [Language code provisions](#language-code-provisions)
   - [Translation Files](#translation-files)
-    - [Organization of JSON source files](#organization-of-json-source-files)
+    - [JSON source files](#json-source-files)
   - [XLIFF externalization for translator coordination](#xliff-externalization-for-translator-coordination)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -194,7 +194,7 @@ See the code described in [Translation facility: html10n.js](#translation-facili
 
 #### Convey current versions of strings for translation ####
 
-We convey our sets of locale files in the form of XLIFF
+We share our translation data with the translators using [XLIFF](http://en.wikipedia.org/wiki/XLIFF).
 
 * Use `grunt xliff:from_json` to produce a full set of the translation files in the `xliff` subdirectory.
   * It's a good idea to commit the 
