@@ -20,8 +20,9 @@
   - [Revise how app locality is detected](#revise-how-app-locality-is-detected)
   - [Coordinate with translators](#coordinate-with-translators)
     - [Instructions for the translators](#instructions-for-the-translators)
+    - [Conveying translation updates to and from the Translators](#conveying-translation-updates-to-and-from-the-translators)
     - [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation)
-    - [Receive and incorporate translated strings from trasnlators](#receive-and-incorporate-translated-strings-from-trasnlators)
+    - [Receive and incorporate translated strings from translators](#receive-and-incorporate-translated-strings-from-translators)
 - [Implementation Specifics](#implementation-specifics)
   - [Translation facility: html10n.js](#translation-facility-html10njs)
     - [html10n.js hookup](#html10njs-hookup)
@@ -150,7 +151,6 @@ When editing the JSON sources:
         * If you see any of these, use JSON Lint to find the error.
 * Make sure you're using the right characters for bracketed terms in source (<code>[[...]]</code>) vs. target (<code>{{...}}</code>) strings, for which see [Editing app literals - Details](#editing-app-literals---details).
 * Once you do get the updates arranged, check them in and go through the process to [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation)
-    * check in the round-tripped version of the JSON (and intermediate XLIFF) files, so they're properly normalized.
 
 See instead [Establish a new translation locale](#establish-a-new-translation-locale), for initiating a new, separate translation locale.
 
@@ -193,10 +193,15 @@ See the code described in [Translation facility: html10n.js](#translation-facili
 
 ### Coordinate with translators ###
 
+We share our translation data with the translators using [XLIFF](http://en.wikipedia.org/wiki/XLIFF), and use grunt commands to produce XLIFF externalizations from our JSON sources, and vice versa, to incorporate XLIFF updates from the translators by converting them back to JSON. The instructions below detail procedures using those commands, and include guidance on using version control to best track our changes and avoid inadvertent losses. See [Conveying translation updates to and from the Translators](#conveying-translation-updates-to-and-from-the-translators) for details.
+
+As with most application translations, some of our strings include special terms that have to be treated specially by the translators. The next section, [Instructions for the translators](#instructions-for-the-translators), details what the translators need to do to preserve these special strings.
+
+We also have a translation file for non-translated terms, but it is kept separate from the localized files. It is maintained internally, not passed to the translators at all, unless they ask for that list of terms. (They mostly shouldn't need it, since they only see those strings within source strings in  brackets. All bracketed terms are to be conveyed unchanged within translation targets.)
+
 #### Instructions for the translators ####
 
 * We will provide the translations we already have as XLIFF .xml files
-  * One file per locale.
 * The parts of the strings that should not be changed in the translation: 
   * HTML syntax (tags, tag attributes, etc) should be preserved as-is
   * The terms within "[[...]]" square brackets should be preserved in the source strings, and the translated strings should include the same, untranslated terms, but the brackets surrounding the terms in the translated strings instead be "{{...}}" curly braces.
@@ -205,14 +210,46 @@ See the code described in [Translation facility: html10n.js](#translation-facili
       * Target: <code>El acceso al enlace {{url}} falló: {{statusText}} ({{statusCode}})</code>
 * When in doubt, please see already done items for plenty of examples, or feel free to ask us for guidance.
 
+#### Conveying translation updates to and from the Translators ####
+
+Both sending changes to the translators and receiving updates from them depend on grunt commands we've implemented for converting JSON to XLIFF and back. In both cases we do "round-trip" conversions, from JSON to XLIFF and back, or vice versa. We do this to "normalize" the layout of the data files for checking to version control, to avoid having spurious differences that obscure salient ones.
+
 #### Convey current versions of strings for translation ####
 
-We share our translation data with the translators using [XLIFF](http://en.wikipedia.org/wiki/XLIFF).
+Our suggested process actually includes two commits for each dispatch to translators, the first to prevent inadvertent loss of changes and the subsequent one to include the final, normalized versions of the changed files.
 
-* Use `grunt xliff:from_json` to produce a full set of the translation files in the `xliff` subdirectory.
-  * It's a good idea to commit the 
+So, when you have a new version of the app strings ready for dispatch to the translators:
 
-#### Receive and incorporate translated strings from trasnlators ####
+Be sure that any XLIFF changes, from the translators, are already [processed and committed](#receive-and-incorporate-translated-strings-from-translators) before doing this.
+
+1. Do a commit, confirming that it includes your intended JSON file revisions.
+    * See [Editing app literals - Details](#editing-app-literals---details) for editing guidance.
+2. Run `grunt xliff:from_json` to convey the current set of JSON locales, `www/locales/*.json`, to the XLIFF equivalents, in `xliff/*.xml`.
+    * You could check that the XLIFF files change as expected, though that can be obscured by numerous incidental changes, since the XLIFF process maintains sequence numbers that may change spuriously.
+3. Run `grunt xliff:to_json` to complete the "round-trip" back onto the original JSON files. This normalizes the JSON files layout to that enforced by the xliff conversion library.
+4. Do a git commit to check in the XLIFF revisions and normalized JSON files.
+5. Send the entire set of XLIFF .xml files to the translators. They are responsible for tracking the changes in the en-GB.xml file and conveying those changes to the various translations.
+
+#### Receive and incorporate translated strings from translators ####
+
+We should receive revisions from the translators in the form of XLIFF `.xml` files, which we situate in the `xliff/` subdirectory and then convert using a custom `grunt` command to the corresponding JSON files using, for consumption by the `html10n.js` localization library.
+
+Be sure that any locally originated string changes are preserved - eg, by git commit or stashing - before placing updated XLIFF files from translators.
+
+1. Situate the recieved XLIFF `.xml` files in the `xliff/` subdirectory.
+    * You can examine the changes by doing a git diff, but may see numerous spurious diffs if a the sequence numbering shifts.
+2. Run `grunt xliff:to_json` to derive the corresponding JSON files, in `www/locales/*.json`.
+    * Now you should be able to examine exactly what has changed using git diff, since there's no sequence numbering and few other incidental artifacts in the files. Order changes or other spurious reorganizations should be rare.
+    * If the xliff-to-json conversion process fails
+        * Use a process of elimination to identify which XLIFF file(s) have faulty syntax
+        * Run the faulty files through an XML lint processor to find the error.
+        * Report the errors to the translators, so they can shake problems out of their process!
+3. Test the changes by running a new build on a device where you can set the language.
+    * You can do so using a security-inhibited browser run of the app - see the debugging note in [html10n.js hookup](#html10njs-hookup).
+4. Run `grunt xliff:from_json` to complete the "round-trip" back onto the XLIFF files received from the translators, to normalize them.
+5. Do a git commit to check in the revisions.
+
+Whee!
 
 ## Implementation Specifics ##
 
@@ -244,14 +281,13 @@ We share our translation data with the translators using [XLIFF](http://en.wikip
 
 The app's locale configuration has some important intricacies.
 
-
-The `html10n.localize()` array argument provides, in effect, a "search-path" for resolving localized strings, with the prospective sources earlier in the path taking precedence over the latter ones. 
+The `html10n.localize()` array argument provides, in effect, a "search-path" for resolving localized strings, with the prospective sources earlier in the path taking precedence over the latter ones. (In actuality, the library accumulates a mapping from translation keys to targets, going in reverse order over the array of codes so that translation entries from items earlier in the array take precedence.)
 
 We prime the html10n machinery (see [html10n.js hookup](#html10njs-hookup)) to use the locale (as reported by the browser), if available, and fall-through to `en-GB`. Strings not provided by one translation, in a particular session, may be provided by one that has lower precedence in that session. Some strings are only provided by a special pseudo-translation, included in all sessions.
 
-Here are the specifics:
+##### Local load order #####
 
-1. The first-precedence locale is the one identified by either `navigator.language` or `navigator.userLanguage`.
+1. The first-priority locale is the one identified by either `navigator.language` or `navigator.userLanguage`, in that order.
 2. Any prospective locales for which we have no translation are skipped. However, if the skipped code is a qualified one (e.g., `es-MX`), then, by #3, the unqualified code (e.g. `es`) is still tried.
 3. Any prospective local that has the form of a qualified code - for example, `en-GB` - is implicitly followed by the unqualified language code.
     * Thus, e.g., `es-ES` and `es-MX` will both also include `es`.
@@ -281,15 +317,6 @@ Item 3, implicitly including the non-qualified version of a locale, in effect im
         - This means that we don't have to provide individual aliases for, e.g., the many commonwealth English variants, like `en-AU`, `en-CA`, ..., since `en` is implicitly included, after the country-qualified code, automatically.
         - And non-commonwealth English variants - `en-US` - needs to only contain the strings that are different from those in the `en-GB` collection. Those that are the same will be gotten from the `en` entry that is implicitly included, automatically, after the `en-US` entry.
 
-- Non-translated strings file: `www/nontranslate.json`
-    - Any strings which are not supposed to have non-English translations
-        - E.g. `Zero-Knowledge` and `ShareRoom`
-    - Generally, terms of trade.
-    - This file consists of entries for these strings, with the translation being identical to the string itself.
-    - This file is not included among those from which the translator's XLIFF files are derived.
-    - The file is included as the last item on the `html10n.localize()` array, so that bracketed references to the non-translated strings are resolved from it.
-    - Hence we don't have to warn the translators not to make exceptions for the non-translated strings - the only instances they see of the strings are bracketed, and they're generally not supposed to translate bracketed strings.
-
 * The `.json` locale-specific files, used by the app to map app string keys to locality translations
     * One locale per file
     * Located in `www/locales/*.json`
@@ -304,6 +331,15 @@ JSON source string nuances:
   - and so aren't needed at all in the source files.
   - good thing, because e.g. xliff conversions necessarily drop them,
   - which would lead to round-trip discrepancies if they're included in the JSON versions.
+
+- Non-translated strings file: `www/nontranslate.json`
+    - Any strings which are not supposed to have non-English translations
+        - E.g. `Zero-Knowledge` and `ShareRoom`
+    - Generally, terms of trade.
+    - This file consists of entries for these strings, with the translation being identical to the string itself.
+    - This file is not included among those from which the translator's XLIFF files are derived.
+    - The file is included as the last item on the `html10n.localize()` array, so that bracketed references to the non-translated strings are resolved from it.
+    - Hence we don't have to warn the translators not to make exceptions for the non-translated strings - the only instances they see of the strings are bracketed, and they're generally not supposed to translate bracketed strings.
 
 ### XLIFF externalization for translator coordination ###
 
