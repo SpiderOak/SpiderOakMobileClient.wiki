@@ -27,6 +27,7 @@
   - [Translation facility: html10n.js](#translation-facility-html10njs)
     - [html10n.js hookup](#html10njs-hookup)
     - [Language code provisions](#language-code-provisions)
+      - [Local load order](#local-load-order)
   - [Translation Files](#translation-files)
     - [JSON source files](#json-source-files)
   - [XLIFF externalization for translator coordination](#xliff-externalization-for-translator-coordination)
