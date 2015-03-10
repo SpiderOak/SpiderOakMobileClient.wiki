@@ -1,7 +1,5 @@
 # SpiderOak Mobile Client App Localization Maintenance #
 
-- This is a work-in-progress - the document, as are the translations procedures, themselves.
-
 <!-- doctoc: https://github.com/thlorenz/doctoc,
      Get it: npm install -g doctoc
      Use it: doctoc Localization.md -->
