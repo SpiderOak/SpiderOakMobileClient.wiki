@@ -50,7 +50,7 @@ In our app, localizing strings entails:
 
 Adding or editing localized strings is slightly different in code versus in templates, but we use the same approach for both. These examples embody the essentials, for the impatient.
 
-<table style="width: 720px">
+<table style="width: 110%">
 <tr>
 <th> Localized string in code </th>
 <th> Localized string in templates </th>
@@ -86,30 +86,32 @@ Spanish rendering: <blockquote> Acerca de SpiderOak Blue </blockquote>
 <li> and <code>standardServer</code> having the run-time value <code>"spideroak.com"</code> when the expression is evaluated
 </td>
 <td>
-<li> We do an explicit API <code>qq()</code> call (rather than library package's tag-attributes method) within <code>doT.js</code>'s "evaluate this" <code>{{=</code> / <code>}}</code> brackets.
-<li> The custom-brand-resolved string, <code>s("SpiderOak")</code>, happens to resolve in the build to <code>"SpiderOak Blue"</code>, and is included by being passed for the value of the <code>{{SpiderOak}}</code> substitution parameter.
+<li> We do explicit API <code>qq()</code> calls (rather than using the library package's tag-attributes method) within <code>doT.js</code>'s "evaluate this" <code>{{=</code> / <code>}}</code> brackets.
+<li> The custom-brand-resolved string, <code>s("SpiderOak")</code>, is included by being passed as the value of the <code>{{SpiderOak}}</code> substitution parameter. It resolves in the Blue build to <code>"SpiderOak Blue"</code>.
 </td>
 </tr>
 </table>
 
 ##### Editing app literals - Details #####
 
+If you're going to edit app literals, you need to be familiar with all this:
+
 * `qq()` is our alias for the `html10n.get()` API call.
-    * Not `_` - we reserve that for [underscore.js](http://underscorejs.org/).
+    * Not `_` - that's for [underscore.js](http://underscorejs.org/).
     * We use the explicit API call even in templates to avoid the mess of interleaving `doT.js` and `html10n.js` template syntax.
 * `qq()`'s first argument is the string to be localized.
     * It's a key which maps to the localized translation of the string.
     * About which, see [JSON source files](#json-source-files).
 * `qq()`'s key string can include programmatically substituted terms, distinguished by surrounding <code>[[</code>...<code>]]</code> brackets.
-    * Only a few special characters can be used for bracketed terms:
+    * Only a few special characters can be used in these bracketed terms:
         * Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
         * In particular, special terms cannot contain any whitespace.
-        * Terms with other characters and surrounded by brackets are *not* recognized for substitution.
+        * Terms surrounded by brackets but including other characvters are not recognized for substitution.
     * The bracketed terms are satisfied from either:
         * a mapping passed as the second argument to `qq`, or by
         * recursive translation of the special term, itself.
-    * Therefore, when providing translations for the key strings, translators should *not* translate the terms within brackets.
-        * But they *should* change the brackets to `{{...}}` curly braces instead of squares.
+    * Translators must *not* translate the terms within brackets.
+        * But the translated strings *must* change the brackets to `{{...}}` curly braces instead of squares.
         * The translated-string curly braces are where `html10n.js` actually doess the substitutions of the special terms.
     * Hence, in code and in the localization files, all the translation *key* strings use <code>[[...]]</code> square brackets to distinguish special terms, while the localized target strings, and only those, use <code>{{...}}</code> curly brace pairs.
     * The bracketed term substitutions serve a few distinct purposes:
@@ -128,23 +130,25 @@ The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.j
 
 #### Editing - maintaining text translations in locale-specific files ####
 
-We mostly only make changes to the `en-GB` (`www/locales/en-GB.json`) and - for strings that have a different US-English translation, in the `en-US` (`www/locales/en-US.json`) [JSON source files](#json-source-files). New instances of non-translated strings (typically, terms of trade) go in `www/nontranslate.json`. We may occasionally have reason to edit other locale sources.
+We mostly only make changes to the `en-GB` (`www/locales/en-GB.json`) and - for just those strings that have a different US-English translation - in the `en-US` (`www/locales/en-US.json`) [JSON source files](#json-source-files). New instances of non-translated strings (typically, terms of trade) go in `www/nontranslate.json`. We occasionally have reason to edit other locale sources.
 
 In any of these cases, our translators will track the changes in the derived [XLIFF externalizations](#xliff-externalization-for-translator-coordination) that we send, and provide updates for all the affected strings.
 
 When editing the JSON sources:
 
+* The translators are tracking differences from prior versions, so we can change existing entries in-place, to communicate revisions.
 * Add new items just before the last, "NO TRAILING COMMA" item
-* Edit existing items in place, being sure to conform to valid JSON format
-    * For anything larger than tiny changes, verify the syntax by pasting a copy of the file into an online JSON validator, like [JSON Lint](http://jsonlint.com/)
-    * If a JSON formatting error does sneak through:
+    * Use the same structure as the *prior* entries (including trailing comma)
+* To change existing items, edit them in place
+* The translation library will fail in the face of invalid JSON
+    * When necessary, verify the syntax by pasting a copy of the file into an online JSON validator, like [JSON Lint](http://jsonlint.com/)
+    * If a JSON syntax error does sneak through:
         * You'll see some or all of:
             * `undefined` showing up in the interface in lots of places, in the stead of proper app strings
             * Console log messages starting with `Uncaught SyntaxError: ...`
             * Numerous console log messages: `No translations available (yet)`
-        * If you see any of these, examine changed JSON files, and if necessary run them through JSON Lint, until you find the error.
-* Make sure you're using the right characters for bracketing parameters in source (<code>[[...]]</code>) vs. target (<code>{{...}}</code>) strings.
-* The translators are tracking differences from prior versions, so we can change existing entries in-place, to communicate revisions.
+        * If you see any of these, use JSON Lint to find the error.
+* Make sure you're using the right characters for bracketed terms in source (<code>[[...]]</code>) vs. target (<code>{{...}}</code>) strings, for which see [Editing app literals - Details](#editing-app-literals---details).
 * Once you do get the updates arranged, check them in and go through the process to [Convey current versions of strings for translation](#convey-current-versions-of-strings-for-translation)
     * check in the round-tripped version of the JSON (and intermediate XLIFF) files, so they're properly normalized.
 
@@ -176,6 +180,12 @@ Mostly, we just ask the translators to provide a new locale, based on our Englis
 In either case, the new files will be situated in `www/locales` and:
 
 * entries for the new file need to be included in the master index, `www/i18n.json`. Follow the conventions for the existing entries in the new one you create.
+* How language-variant fall-throughs work:
+    * Keys that are unqualified codes inherently serve as fall-throughs for any qualified codes that have the unqualified code as their base. Eg:
+        * `"en"` => `"locales/en-GB.json"`
+        * `"en-US"` => `"locales/en-US.json"`
+        * Thereby, the fall-through for `en-US` = `en` => `"locales/en-GB.json"`
+    * At least initially, however, most keys are unqualified codes that go to the only variants we have for those languages.
 
 ### Revise how app locality is detected ###
 
@@ -188,8 +198,11 @@ See the code described in [Translation facility: html10n.js](#translation-facili
 * We will provide the translations we already have as XLIFF .xml files
   * One file per locale.
 * The parts of the strings that should not be changed in the translation: 
-  * HTML syntax (tags and tag attributes) should be preserved as-is
-  * The strings within "[[...]]" square brackets should be preserved in the source and translated strings, but the brackets in the translated strings should be changed to "{{...}}" curly braces.
+  * HTML syntax (tags, tag attributes, etc) should be preserved as-is
+  * The terms within "[[...]]" square brackets should be preserved in the source strings, and the translated strings should include the same, untranslated terms, but the brackets surrounding the terms in the translated strings instead be "{{...}}" curly braces.
+  * Example, in Spanish:
+      * Source: <code>Access to link [[url]] failed: [[statusText]] ([[statusCode]])</code>
+      * Target: <code>El acceso al enlace {{url}} falló: {{statusText}} ({{statusCode}})</code>
 * When in doubt, please see already done items for plenty of examples, or feel free to ask us for guidance.
 
 #### Convey current versions of strings for translation ####
@@ -257,7 +270,7 @@ Item 3, implicitly including the non-qualified version of a locale, in effect im
 
 * We edit [JSON source files](#json-source-files)
     * The JSON sources are what `html10n.js` uses to produce translations
-    * Some of the JSON sources are used to derive [XLIFF externalizations which we use to coordinate with translators](#xliff-externalization-for-translator-coordination)
+    * Some (most) of the JSON sources are used to derive [XLIFF externalizations which we use to coordinate with translators](#xliff-externalization-for-translator-coordination)
 
 #### JSON source files ####
 
@@ -271,7 +284,7 @@ Item 3, implicitly including the non-qualified version of a locale, in effect im
 - Non-translated strings file: `www/nontranslate.json`
     - Any strings which are not supposed to have non-English translations
         - E.g. `Zero-Knowledge` and `ShareRoom`
-    - Generally, terms-of-trade.
+    - Generally, terms of trade.
     - This file consists of entries for these strings, with the translation being identical to the string itself.
     - This file is not included among those from which the translator's XLIFF files are derived.
     - The file is included as the last item on the `html10n.localize()` array, so that bracketed references to the non-translated strings are resolved from it.
