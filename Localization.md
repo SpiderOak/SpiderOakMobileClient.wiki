@@ -12,7 +12,7 @@
     - [Editing app literals](#editing-app-literals)
       - [Editing app literals - Examples](#editing-app-literals---examples)
       - [Editing app literals - Details](#editing-app-literals---details)
-    - [Editing - maintaining text translations in locale-specific files](#editing---maintaining-text-translations-in-locale-specific-files)
+    - [Maintaining text translations in locale-specific files](#maintaining-text-translations-in-locale-specific-files)
   - [Establish a new translation locale](#establish-a-new-translation-locale)
     - [Register a new translation file in the app's master index](#register-a-new-translation-file-in-the-apps-master-index)
   - [Revise how app locality is detected](#revise-how-app-locality-is-detected)
@@ -40,9 +40,9 @@ We use [html10n.js](#translation-facility-html10njs) to implement our app's loca
 
 In our app, localizing strings entails:
 * [Editing app literals](#editing-app-literals)
-* [Adding or adjusting translation entries](#editing---maintaining-text-translations-in-locale-specific-files)
+* [Adding or adjusting translation entries](#maintaining-text-translations-in-locale-specific-files)
     * After which we [Coordinate with translators](#coordinate-with-translators) to get corresponding updates to our translations
-* When new locales are added or existing mappings changes, [Maintaining translation mappings](#editing---maintaining-text-translations-in-locale-specific-files) from the wrapped text, as keys, to equivalent, translated strings in each of the locale files.
+* When new locales are added or existing mappings changes, [Maintaining translation mappings](#maintaining-text-translations-in-locale-specific-files) from the wrapped text, as keys, to equivalent, translated strings in each of the locale files.
 
 #### Editing app literals ####
 
@@ -86,7 +86,7 @@ Spanish rendering: <blockquote> Acerca de SpiderOak Blue </blockquote>
 <li> and <code>standardServer</code> having the run-time value <code>"spideroak.com"</code> when the expression is evaluated
 </td>
 <td>
-<li> We do explicit API <code>qq()</code> calls (rather than using the library package's tag-attributes method) within <code>doT.js</code>'s "evaluate this" <code>{{=</code> / <code>}}</code> brackets.
+<li> We do explicit API <code>qq()</code> calls within <code>doT.js</code>'s "evaluate this" <code>{{=</code> / <code>}}</code> brackets, rather than using the library package's tag-attributes method.
 <li> The custom-brand-resolved string, <code>s("SpiderOak")</code>, is included by being passed as the value of the <code>{{SpiderOak}}</code> substitution parameter. It resolves in the Blue build to <code>"SpiderOak Blue"</code>.
 </td>
 </tr>
@@ -97,38 +97,37 @@ Spanish rendering: <blockquote> Acerca de SpiderOak Blue </blockquote>
 If you're going to edit app literals, you need to be familiar with all this:
 
 * `qq()` is our alias for the `html10n.get()` API call.
-    * Not `_` - that's for [underscore.js](http://underscorejs.org/).
-    * We use the explicit API call even in templates to avoid the mess of interleaving `doT.js` and `html10n.js` template syntax.
-* `qq()`'s first argument is the string to be localized.
-    * It's a key which maps to the localized translation of the string.
+* We use this explicit `qq()` API call even in templates
+    * to avoid the mess of interleaving `doT.js` and `html10n.js` template syntax.
+* `qq()`'s first argument is the string to be localized. It's a key which maps to the localized translation of the string.
     * About which, see [JSON source files](#json-source-files).
 * `qq()`'s key string can include programmatically substituted terms, distinguished by surrounding <code>[[</code>...<code>]]</code> brackets.
-    * Only a few special characters can be used in these bracketed terms:
-        * Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
+    * Accepted characters: `A-Z`, `a-z`, `_` underscore, `-` dash, and `.` doT.
+        * Terms surrounded by brackets but including other characters are *not* recognized for substitution.
         * In particular, special terms cannot contain any whitespace.
-        * Terms surrounded by brackets but including other characvters are not recognized for substitution.
     * The bracketed terms are satisfied from either:
         * a mapping passed as the second argument to `qq`, or by
         * recursive translation of the special term, itself.
     * Translators must *not* translate the terms within brackets.
-        * But the translated strings *must* change the brackets to `{{...}}` curly braces instead of squares.
+        * But the translated strings *must* use `{{...}}` curly braces instead of square brackets.
         * The translated-string curly braces are where `html10n.js` actually doess the substitutions of the special terms.
-    * Hence, in code and in the localization files, all the translation *key* strings use <code>[[...]]</code> square brackets to distinguish special terms, while the localized target strings, and only those, use <code>{{...}}</code> curly brace pairs.
+    * Hence:
+        * In code and in the localization files, all the translation *key* strings use <code>[[...]]</code> square brackets to distinguish special terms
+        * While the localized target strings, and only those, use <code>{{...}}</code> curly brace pairs.
     * The bracketed term substitutions serve a few distinct purposes:
-        * For contextual state, like `server` and `statusCode`, pass the value as the localization parameter value.
+        * To access program state, like `server` and `statusCode`, pass the value as the localization parameter value.
             * E.g.: `qq("Service host changed to [[server]]", {"server": newServer})`
-        * For brand-specific customizations, like the app title being "SpiderOak Blue" in Blue builds, or a brand name in place of "SpiderOak": pass the brand-substitution value, `s(...)`, as the parameter value.
+        * To access brand-specific customizations, like getting the app's brand-specific name in place of "SpiderOak": pass the brand-substitution value, `s(...)`, as the parameter value.
             * E.g.: `qq("Learn more about [[SpiderOak]]&raquo;", {SpiderOak: s("SpiderOak")})`
-        * For trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them to signal to translators that they should not be changed.
-            * English-to-English entries for these non-translated strings are collected in a special JSON localization file. This file is not passed to the translators, keeping these localizations English-only.
-            * See [JSON source files](#json-source-files) for more details.
+        * To clearly signal to translators the trade strings that should not be translated, like `ShareRoom` and `Zero-Knowledge`, bracket them.
+            * English-to-English entries for these non-translated strings are collected in a special JSON localization file. This file is not passed to the translators, keeping these localizations English-only - see [JSON source files](#json-source-files).
             * (For very different languages, like ideograph-based ones, we could provide more natively recognizable, language-specific refinements.
                 * E.g. so they translate to a phrase that includes both the English version and a language-specific equivalent - like, for Chinese, `Zero-Knowledge (零知识)`.)
 
 
 The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details on our translation machinery.
 
-#### Editing - maintaining text translations in locale-specific files ####
+#### Maintaining text translations in locale-specific files ####
 
 We mostly only make changes to the `en-GB` (`www/locales/en-GB.json`) and - for just those strings that have a different US-English translation - in the `en-US` (`www/locales/en-US.json`) [JSON source files](#json-source-files). New instances of non-translated strings (typically, terms of trade) go in `www/nontranslate.json`. We occasionally have reason to edit other locale sources.
 
