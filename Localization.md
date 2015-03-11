@@ -34,7 +34,7 @@
 
 ## Activity-oriented Instructions ##
 
-We use [html10n.js](#translation-facility-html10njs) to implement our app's localization.
+We use [html10n.js](#translation-facility-html10njs) to implement our app's localization. The following sections are organized around specific app maintenance tasks which involve app literal strings, and describe how to use our localization provisions properly specifically for those tasks.
 
 ### Editing app strings ###
 
