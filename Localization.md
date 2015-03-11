@@ -12,7 +12,7 @@
     - [Editing app literals](#editing-app-literals)
       - [Editing app literals - Examples](#editing-app-literals---examples)
       - [Editing app literals - Details](#editing-app-literals---details)
-    - [Maintaining text translations in locale-specific files](#maintaining-text-translations-in-locale-specific-files)
+    - [Maintaining Translations](#maintaining-translations)
   - [Establish a new translation locale](#establish-a-new-translation-locale)
     - [Register a new translation file in the app's master index](#register-a-new-translation-file-in-the-apps-master-index)
   - [Revise how app locality is detected](#revise-how-app-locality-is-detected)
@@ -40,9 +40,10 @@ We use [html10n.js](#translation-facility-html10njs) to implement our app's loca
 
 In our app, localizing strings entails:
 * [Editing app literals](#editing-app-literals)
-* [Adding or adjusting translation entries](#maintaining-text-translations-in-locale-specific-files)
+    * Any changes to app literals need to be applied to the translations
+* [Maintaining Translations](#maintaining-translations)
     * After which we [Coordinate with translators](#coordinate-with-translators) to get corresponding updates to our translations
-* When new locales are added or existing mappings changes, [Maintaining translation mappings](#maintaining-text-translations-in-locale-specific-files) from the wrapped text, as keys, to equivalent, translated strings in each of the locale files.
+* When new locales are added or existing mappings changes, [Maintaining Translations](#maintaining-translations) from the wrapped text, as keys, to equivalent, translated strings in each of the locale files.
 
 #### Editing app literals ####
 
@@ -127,9 +128,9 @@ If you're going to edit app literals, you need to be familiar with all this:
 
 The [html10n javascript API instructions](https://github.com/SpiderOak/html10n.js#javascript-api) has further details on our translation machinery.
 
-#### Maintaining text translations in locale-specific files ####
+#### Maintaining Translations ####
 
-We mostly only make changes to the `en-GB` (`www/locales/en-GB.json`) and - for just those strings that have a different US-English translation - in the `en-US` (`www/locales/en-US.json`) [JSON source files](#json-source-files). New instances of non-translated strings (typically, terms of trade) go in `www/nontranslate.json`. We occasionally have reason to edit other locale sources.
+We mostly only make changes to the `en-GB` (`www/locales/en-GB.json`) and - for just those strings that have a different US-English translation - in the `en-US` (`www/locales/en-US.json`) [JSON source files](#json-source-files), and leave it to the translators to update the respective locale-specific mappings. We also maintain non-translated strings (typically, terms of trade) in `www/nontranslate.json`. We occasionally have reason to edit the non-English locale mappings.
 
 In any of these cases, our translators will track the changes in the derived [XLIFF externalizations](#xliff-externalization-for-translator-coordination) that we send, and provide updates for all the affected strings.
 
