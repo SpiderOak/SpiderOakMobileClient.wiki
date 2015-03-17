@@ -269,7 +269,9 @@ Whee!
             * including setting the `moment.js` locale
             * and setting some critical document locale characteristics
 - debugging: can use browser developer console to change locale on the fly:
-     - E.g., while app is running: `html10n.localize(["es", "en"])`
+     - E.g., while app is running: `html10n.localize(["ru", "en", "nontranslate"])`
+         - The argument must be an array.
+         - The first array element is for the locality, the second is the fall-through language, and the third is for the non-translated trade-terms, like `Zero-Knowledge`.
      - A few things will not be re-rendered until traversing to the login page:
          - the menu sheet
          - the preliminary page
