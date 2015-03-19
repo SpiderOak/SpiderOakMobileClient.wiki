@@ -24,6 +24,7 @@
 - [Implementation Specifics](#implementation-specifics)
   - [Translation facility: html10n.js](#translation-facility-html10njs)
     - [html10n.js hookup](#html10njs-hookup)
+    - [possible alternative - polyglot.js](#possible-alternative---polyglotjs)
     - [Language code provisions](#language-code-provisions)
       - [Local load order](#local-load-order)
   - [Translation Files](#translation-files)
@@ -277,6 +278,13 @@ Whee!
          - the preliminary page
      - some things, like login page, will re-render immediately
      - some will require leaving the page and returning
+
+#### possible alternative - polyglot.js ####
+
+AirBnb's [polyglot.js](http://airbnb.github.io/polyglot.js/) looks like a simpler alternative.
+- It doesn't do the json file loading or include indirection that we get with `html10n.js`
+- Initialization looks simpler, which may be a plus and a minus - no inherent event awareness.
+- `html10n.js` seems to be working, ok, with our fixes, so this note is just in case of trouble.
 
 #### Language code provisions ####
 
